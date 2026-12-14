@@ -39,9 +39,15 @@ Nothing is marked passed without having been run.
 | Check | Status |
 |---|---|
 | Packaged Linux build (same packaging config) smoke test | passed |
-| macOS universal build, signature, both architectures, smoke test, DMG mounts | see the release workflow run for the version |
-| Windows installer + portable build, smoke test, silent install, Start-menu shortcut, installed-app smoke test, uninstall | see the release workflow run for the version |
+| 1.0.1 macOS universal build (GitHub Intel Mac runner): ad-hoc signature verifies, binary holds arm64 + x86_64, smoke test opens and saves a loop, DMG mounts and holds the app | passed (Release run for v1.0.1) |
+| 1.0.1 Windows build: unpacked-app smoke test, silent install, Start-menu shortcut, installed-app smoke test, silent uninstall | passed (Release run for v1.0.1) |
+| 1.0.1 release files downloaded from GitHub; every SHA-256 matches `SHA256SUMS.txt`; Mac ZIP holds a universal (arm64 + x86_64) app; both Windows files are NSIS executables | passed (14 Dec 2026) |
+| The smoke test on Apple Silicon hardware (the Intel runner runs the x86_64 half) | not tested |
 | Native dialogs clicked by a person on a real Mac / Windows PC | not tested |
+
+Note: the first attempt to build 1.0.0 never got a GitHub Apple Silicon Mac runner ("capacity constraints") and nothing was
+published. 1.0.1 is the first release with desktop files; the Mac build now runs on Intel runners and still produces a
+universal app.
 
 ## Not tested
 - Playback of saved files on a real K.O.-AMP 35 with the K.O.-PEDAL looper (no hardware in the test setup).

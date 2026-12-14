@@ -6,9 +6,9 @@
 
 Load a track, choose how many bars the looper repeats, and save a 48 kHz WAV that the K.O.-AMP 35
 looper locks onto. It works the way the official loop set web tool works, in an original Nola Drift
-instrument, and it keeps working with the internet switched off.
+tool, and it keeps working with the internet switched off.
 
-> An instrument you can take into the dark, disconnect from the world, and still make something beautiful.
+> A tool you can take into the dark, disconnect from the world, and still make something beautiful.
 
 **Get it:** [fx.noladrift.com/loopset.html](https://fx.noladrift.com/loopset.html) · [all releases](https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases)
 

@@ -1,10 +1,10 @@
 # How it's built
 
-One code base, three editions. The browser edition *is* the instrument; the desktop apps run the same files.
+One code base, three editions. The browser edition *is* the tool; the desktop apps run the same files.
 
 ```
 src/
-  index.html, styles.css      the instrument's face
+  index.html, styles.css      the tool's face
   app.js                      controls, screen, keyboard, drag and drop, offline light
   player.js                   preview playback: source → volume → limiter → speakers
   platform.js                 open / save: desktop bridge, save picker, share sheet or download

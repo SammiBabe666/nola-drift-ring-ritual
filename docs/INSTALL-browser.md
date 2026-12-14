@@ -11,7 +11,7 @@ Safari and Firefox, on computers, phones and tablets.
 
 ## <a id="offline"></a>Using it offline
 1. Open the page once while you're online.
-2. Wait for the light at the top to say **offline ready** (green). That means every file the instrument needs
+2. Wait for the light at the top to say **offline ready** (green). That means every file the tool needs
    is saved on your device.
 3. From then on it opens and works without the internet, including after closing the browser or restarting.
 
