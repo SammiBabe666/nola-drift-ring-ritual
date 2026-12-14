@@ -50,7 +50,8 @@ jobs:
 
   mac:
     needs: test
-    runs-on: macos-latest
+    # Intel Mac runners: the Apple Silicon pool is often at capacity. The app is still universal (arm64 + x64).
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ env.TAG }}' }
