@@ -24,7 +24,7 @@ You don't need to know any music theory to use it. Every number is something you
 Press the big cream **load track** key (with the moth), or drop a file anywhere on the window.
 - WAV works everywhere. AIFF works everywhere too. MP3, FLAC, OGG and M4A work where your browser or computer can
   play them.
-- The track must be **at least 10 seconds** long.
+- The track must be **at least 5 seconds** long (enough for one loop).
 - If it isn't a 48 kHz WAV already, it's converted. Your original file is never changed.
 - The tempo is read from the file if it has one ("tempo from file"), otherwise the tool listens and finds it
   ("tempo detected"). If it can't find a beat, it starts at 120 and tells you.
@@ -38,14 +38,17 @@ the screen is where you are.
   reset it. Volume only affects what you hear, never the saved file.
 
 ### 3. Set the looper length
-**Looper length** is how many bars the looper repeats. Use ◀ and ▶.
+**Looper length** is how many bars the looper repeats. Use ◀ and ▶. Ring Ritual suggests one when the track opens:
+a length between 5 and 20 seconds that repeats a whole number of times across the track if it can, a usual phrase
+length (1, 2, 4, 8… bars) if it can, and otherwise the one closest to 10 seconds. Changing **total bars** keeps your
+looper length.
 The big violet number on the screen is that length in seconds.
 
 - **5 to 20 seconds** is the sweet spot.
-- **"loop too long! max 20 seconds"** (red): you can't save until you make it shorter.
-- **"loop too short! recommended min 5 seconds"** (amber): you can save, but it's very short.
-- **"uneven section! loop will drift"** (amber): the looper length doesn't fit into the track a whole number of
-  times. You can save, but the loop slowly slides out of step with the track. Pick a length that divides the
+- **"too long for the looper"** (red): you can't save until the loop is under 20 seconds.
+- **"a very short loop"** (amber): under 5 seconds. You can save, but it may feel cramped.
+- **"the loops don't line up"** (amber): the looper length doesn't fit into the track a whole number of
+  times. You can save, but the looper slowly slips out of step with the track. Pick a length that divides the
   total bars (for 16 total bars: 1, 2, 4, 8 or 16).
 
 ### 4. Adjust if the numbers look wrong
@@ -54,14 +57,15 @@ You only need these when the loop doesn't sound right.
 - **Beats per bar: 3 or 4.** Count along with the track. If it feels like *one‑two‑three‑four, one‑two‑three‑four*
   (most music), press **4**. If it sways like *one‑two‑three, one‑two‑three* (a waltz), press **3**.
 - **Tempo: ½ or ×2.** The tempo finder sometimes hears every other beat, or twice as many beats. If the violet
-  loop feels twice too short, press **×2**; twice too long, press **½**. You can go one step each way from the
-  found tempo.
-- **Total bars: ◀ ▶.** How long the track is, in bars. Normally right on its own; nudge it if the track has a
+  loop feels twice too short, press **×2**; twice too long, press **½**. You can press them as often as you
+  need, anywhere from 30 to 300 bpm.
+- **Total bars: ◀ ▶.** How long the track is, in bars. Every bar that has started counts, unless less than one beat
+  of it is left (that's a tail, not a bar). Normally right on its own; nudge it if the track has a
   long silent tail or a pickup at the start.
 - **Detect tempo** listens to the track again and resets the tempo to what it hears.
 
 ### 5. Save to USB drive
-Press **save to usb drive** (or **S**). The file is named like `mytrack_120bpm_4bars.wav`
+Press **save to usb drive** (or **S**). The file is named like `mytrack_120bpm_4bar-loop.wav`
 (the tempo and the looper length are in the name).
 
 - **Desktop app:** a save window opens. Pick your USB drive. Next time it remembers where you saved.

@@ -1,37 +1,53 @@
 # Reference notes
 
-What was looked at to match the behaviour of the official **K.O.-AMP 35 loop set** web tool
-(teenage.engineering/apps/ep-35-loopset), inspected on 14 December 2026.
+What Ring Ritual relies on from outside the project, and how it was written.
 
-## How it was studied
-- The tool's own page, used in a browser: its on-screen text, controls and messages.
-- Loading a test file into it and saving a result, then reading the saved file's bytes.
-- Reading the page's public JavaScript to understand the rules it applies (bar counting, looper-length
-  suggestion, warnings, file layout, naming).
+## Clean-room rewrite in 1.2.1 (14 December 2026)
+Versions 1.0.0 to 1.2.0 were written after reading the public JavaScript of Teenage Engineering's K.O.-AMP 35 loop set
+web tool to learn how it behaves. No code was pasted, but an audit in 1.2.1 found that some parts followed that code
+too closely to count as independent work:
+- the bar count, looper-length suggestion and first-settings rules (`core/loopmath.js`) restated TE's rules with
+  the same structure and constants;
+- the loop-file writer and chunk walker in `core/wav.js` followed TE's approach, including its pad-byte check;
+- several messages and the empty-screen instructions used TE's wording.
 
-No code, sounds, images, fonts or text were copied. The behaviour was written down and implemented from scratch;
-the interface is an original Nola Drift design.
+All of that was replaced in 1.2.1, written from scratch without TE's code: Ring Ritual's own rules for counting
+bars, suggesting a looper length, trusting a file's own data, halving and doubling the tempo and naming files; a
+loop-file writer built a different way around the public RIFF chunk layouts; and new wording throughout.
 
-## Observed behaviour (and where it lives here)
-| Observed | Implemented in |
+What is still shared with TE's tool is only what the hardware needs, which are facts rather than code: a 48 kHz WAV,
+`smpl` and `acid` chunks holding the loop end, tempo, beats and time signature in their standard layouts, and loops of
+5 to 20 seconds. The rewritten writer produces byte-identical files to 1.2.0 for the same settings, so loops made with
+any version behave the same on the amp.
+
+The audio engine (WAV/AIFF reading, the 48 kHz converter, tempo detection, playback), the interface, the artwork and
+the USB Configurator were always original: TE's tool uses WebAssembly libraries (libsndfile, libsamplerate, TagLib) and
+React; Ring Ritual uses none of them and has no dependencies.
+
+## The device facts used
+| Fact | Where |
 |---|---|
-| Accepts WAV; files under 10 s are refused ("file too short") | `core/prepare.js` (also accepts AIFF, and MP3/FLAC/OGG/M4A through the platform decoder) |
-| Files that aren't 48 kHz are converted to 48 kHz; 24-bit when the source has ≥24 bits, else 16-bit | `core/prepare.js`, `core/resample.js` (own Kaiser-windowed sinc converter) |
-| Tempo, beats, meter and loop points are read from `acid`/`smpl` chunks when present ("bpm from file") | `core/wav.js` `parseWav`, `core/loopmath.js` `initialSettings` |
-| Otherwise tempo is detected from up to 60 s in the middle of the track; 120 if detection fails | `core/bpm.js` (own onset/autocorrelation detector) |
-| Total bars = length in bars, rounding down only when within 5 % of a bar line; max 999 | `barsFor` |
-| Suggested looper length: whole bars, prefers 5–20 s, lengths that divide the track, powers of two, ≈10 s; on load prefers an even split into about four loops | `chooseLoopBars`, `initialSettings` |
-| Controls: looper length ±1 (1…total bars); time signature 3/4 or 4/4; tempo ½ or ×2, one step each way from the found tempo, max 999; total bars ±1 (1…999); detect bpm | `change*`, `canHalve`, `canDouble` |
-| Warnings: "loop too long! max 20 seconds" (save disabled), "loop too short! recommended min 5 seconds", "uneven section! loop will drift" | `derive` |
-| Save: whole number of loops when even (silence padded / tail cut), else full length; `smpl` + `acid` appended; name `<name>_<bpm>bpm_<n>bars.wav` | `core/wav.js` `buildLoopWav`, `outputName` |
-| Preview loops the whole saved length; space toggles play; drag-and-drop loads | `player.js`, `app.js` |
+| The looper works with loops of 5 to 20 seconds; longer loops can't be used | `LOOP_MIN_SEC`, `LOOP_MAX_SEC` in `core/loopmath.js` |
+| A loop file is a 48 kHz PCM WAV | `core/prepare.js`, `core/resample.js` |
+| The loop is a `smpl` loop from sample 0; tempo, beats and time signature go in an `acid` chunk | `core/wav.js` |
 
-## Added here (not in the original)
+## Ring Ritual's own rules (1.2.1)
+| Rule | Where |
+|---|---|
+| A track must be at least one shortest loop long (5 s) | `MIN_FILE_SEC` |
+| Every started bar counts, unless less than one beat is left over (a tail) | `countBars` |
+| Looper suggestion: lengths that fit 5–20 s, ranked by: repeats evenly → phrase length (1, 2, 4, 8…) → nearest 10 s (the log-middle of 5–20 s) | `suggestLoopBars` |
+| A file's own beat count is trusted when it is whole bars and matches the audio to within a beat; its own loop when it is whole bars to within a sixteenth note | `initialSettings` |
+| ½ and ×2 as often as you like, within 30–300 bpm; changing total bars keeps your looper length | `canHalve`, `canDouble`, `changeBars` |
+| Names: `<name>_<bpm>bpm_<n>bar-loop.wav` | `outputName` |
+
+## Added here (not in TE's tool)
 - Works offline as an installable web app, and as macOS / Windows desktop apps.
 - AIFF, MP3, FLAC, OGG, M4A input (converted to 48 kHz WAV).
 - "Hear one loop" mode, a volume knob with a protective limiter, a waveform showing the loop, each repeat,
   cut-off audio and added silence.
 - Saves straight to a chosen folder (desktop, Chrome/Edge), share sheet on phones.
+- Stage 2, the USB Configurator.
 
 ## USB drive settings file (stage 2)
 Source: Teenage Engineering, K.O.-AMP 35 user guide, section 15.2 "usb–drive" → "json file"

@@ -7,7 +7,7 @@ A prepared loop is a standard RIFF/WAVE file that any audio program can play, wi
 | Sample rate | 48 000 Hz |
 | Encoding | integer PCM, 16-bit or 24-bit (24-bit when the source had 24 bits or more), mono or stereo |
 | Length | a whole number of loops when the looper length divides the total bars; otherwise the full source length |
-| Name | `<name>_<tempo rounded>bpm_<looper length>bars.wav`; an earlier suffix like this is replaced, not stacked |
+| Name | `<name>_<tempo rounded>bpm_<looper length>bar-loop.wav`; an earlier suffix (also the 1.0–1.2 `…_<n>bars` form) is replaced, not stacked |
 
 ## Chunks, in order
 `fmt ` → any other chunks of the source file (e.g. `LIST`, `bext`), unchanged → `data` → `smpl` → `acid`.

@@ -5,8 +5,8 @@
 **Prepare your own loops for the K.O.-AMP 35 looper. Offline, on macOS, Windows or in your browser.**
 
 Load a track, choose how many bars the looper repeats, and save a 48 kHz WAV that the K.O.-AMP 35
-looper locks onto. It works the way Teenage Engineering's own web tool for the EP-35 works, in an original Nola Drift
-tool, and it keeps working with the internet switched off.
+looper locks onto. It's an original Nola Drift tool, written from scratch with its own rules, and it keeps working
+with the internet switched off. It contains no Teenage Engineering code.
 
 > A tool you can take into the dark, disconnect from the world, and still make something beautiful.
 
@@ -27,13 +27,13 @@ tool, and it keeps working with the internet switched off.
 The settings file is **one shared set of settings for the whole drive**, not a setting per loop.
 
 ## Stage 1 in three steps
-1. **Load track** — a WAV (AIFF, MP3, FLAC also work where your system can read them), at least 10 seconds long.
+1. **Load track** — a WAV (AIFF, MP3, FLAC also work where your system can read them), at least 5 seconds long.
    It's converted to 48 kHz if it isn't already. The tempo is read from the file or found by listening.
-2. **Set the looper length** in bars. Aim for 5–20 seconds; the screen warns you when it's too long, too short, or
-   doesn't divide the track evenly.
-3. **Save to USB drive** — you get `yourtrack_120bpm_4bars.wav`. Put it on the USB drive.
+2. **Set the looper length** in bars. Aim for 5–20 seconds; the screen warns you when it's too long to save, very
+   short, or when the track isn't a whole number of loops.
+3. **Save to USB drive** — you get `yourtrack_120bpm_4bar-loop.wav`. Put it on the USB drive.
 
-Adjust if needed: beats per bar (3 or 4), the found tempo (half or double), total bars.
+Adjust if needed: beats per bar (3 or 4), the found tempo (half or double, 30–300 bpm), total bars.
 Full guide: **[docs/USER-MANUAL.md](docs/USER-MANUAL.md)**. Then, if you want to change how the drive plays: **stage 2**, [docs/USB-CONFIGURATOR.md](docs/USB-CONFIGURATOR.md).
 
 ## Documentation

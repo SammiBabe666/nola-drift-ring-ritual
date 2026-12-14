@@ -68,10 +68,10 @@ test('8-bit wav pads with its own silence value (128)', () => {
 });
 
 test('rejects files that are not usable wav', () => {
-  assert.throws(() => parseWav(new ArrayBuffer(8)), /not a wav/);
+  assert.throws(() => parseWav(new ArrayBuffer(8)), /isn't a wav/);
   const bad = new Uint8Array(encodePcmWav([tone(48000, 1)], 48000, 16)); new DataView(bad.buffer).setUint16(20, 2, true);
   assert.throws(() => parseWav(bad.buffer), /compressed/);
-  assert.throws(() => buildLoopWav(encodePcmWav([tone(48000, 1)], 48000, 16), parseWav(encodePcmWav([tone(48000, 1)], 48000, 16)), { loopEndSample: 0, totalSamples: 1, bpm: 1, beats: 1, meter: 4 }), /bad loop/);
+  assert.throws(() => buildLoopWav(encodePcmWav([tone(48000, 1)], 48000, 16), parseWav(encodePcmWav([tone(48000, 1)], 48000, 16)), { loopEndSample: 0, totalSamples: 1, bpm: 1, beats: 1, meter: 4 }), /don't add up/);
 });
 
 test('aiff 16 and 24 bit decode', () => {

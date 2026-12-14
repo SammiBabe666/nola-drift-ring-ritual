@@ -64,6 +64,7 @@ test('prepare: aiff and browser-decoded audio both become 48k wav', () => {
   assert.equal(m.info.bitsPerSample, 16); assert.equal(m.info.totalSamples, 48000 * 12);
 });
 
-test('prepare: files under 10 seconds are refused', () => {
-  assert.throws(() => prepare({ buffer: encodePcmWav([tone(48000, 9.5)], 48000, 16) }), /too short/);
+test('prepare: a track shorter than one 5-second loop is refused', () => {
+  assert.throws(() => prepare({ buffer: encodePcmWav([tone(48000, 4.5)], 48000, 16) }), /at least 5/);
+  assert.doesNotThrow(() => prepare({ buffer: encodePcmWav([tone(48000, 6)], 48000, 16) }));
 });

@@ -10,10 +10,10 @@ Nothing is marked passed without having been run.
 | Loop file: smpl/acid written and read back exactly; other chunks kept; old loop data replaced; odd chunk sizes | passed | `tests/wav.test.mjs` |
 | Padding with silence / trimming; 8-bit silence value; 48 kHz pass-through is byte-identical | passed | `tests/wav.test.mjs` |
 | Bars, looper-length suggestion, warnings, controls, half/double limits, file names | passed | `tests/loopmath.test.mjs` |
-| Same loop end, length, stored tempo and name as the official web tool for the same settings | passed | `tests/loopmath.test.mjs` |
+| Loop end, length and stored tempo match a known-good loop file for the same settings | passed | `tests/loopmath.test.mjs` |
 | 44.1/22.05/32/96 kHz → 48 kHz accuracy; aliasing removed when going down | passed | `tests/dsp.test.mjs` |
 | Tempo detection (90, 100, 120, 128, 140, 87.5 bpm patterns; silence refused) | passed | `tests/dsp.test.mjs` |
-| Load pipeline: conversion, float WAV, AIFF, decoded audio, <10 s refused | passed | `tests/dsp.test.mjs` |
+| Load pipeline: conversion, float WAV, AIFF, decoded audio, <5 s refused | passed | `tests/dsp.test.mjs` |
 | Browser build caches every file; no outside requests; hub build carries GTM correctly | passed | `tests/build.test.mjs` |
 | Desktop app (Linux, xvfb): opens a file, analyses, saves through the native save handler, file checked | passed | CI `ND_RITUAL_SMOKE` |
 | USB Configurator: defaults equal TE's example; all 1,212 accepted combinations give valid JSON with only the four keys; invalid values refused, never written; volume box never rounds or clamps; summary built from choices; import keeps good values and lists every problem; file-name check | passed | `tests/usbconfig.test.mjs` |
@@ -77,3 +77,10 @@ universal app.
 - Cross-machine project transfer: not applicable; the only thing this tool writes is the WAV itself, which is the
   same bytes on every platform (the same code writes it everywhere).
 - iOS Safari and Firefox by hand.
+
+## 1.2.1 clean-room rewrite (14 Dec 2026)
+| Check | Status |
+|---|---|
+| No Teenage Engineering code: no files, libraries, WebAssembly, fonts or images from TE; every TE interface phrase replaced; loop arithmetic and loop-file writer rewritten with this project's own rules and structure (see REFERENCE-NOTES.md) | done |
+| The rewritten loop-file writer produces byte-identical files to 1.2.0 for 16- and 24-bit sources, odd tempos, extra chunks, and re-saving a saved loop | passed |
+| Full test suite (41 tests), browser checks of both stages, desktop smoke test | passed |

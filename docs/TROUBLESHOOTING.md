@@ -1,6 +1,6 @@
 # Troubleshooting
 
-**"could not read file: file too short"** — tracks must be at least 10 seconds long.
+**"this track won’t open: this track is only … seconds"** — tracks must be at least 5 seconds long, enough for one loop.
 
 **"this file type can't be read here"** — your browser can't decode that format. Save it as WAV and try again.
 WAV and AIFF always work.
@@ -10,10 +10,10 @@ plain PCM WAV from your audio program.
 
 **The tempo is double or half what it should be** — press ×2 or ½. Tempo finders often hear every other beat.
 
-**"tempo detection failed"** — the track has no clear beat (ambient, drones, speech). It starts at 120; set the
+**"no steady beat heard, so set the tempo by ear"** — the track has no clear beat (ambient, drones, speech). It starts at 120; set the
 looper length by ear, or check the tempo another way and use ½ / ×2 to get close.
 
-**"uneven section! loop will drift"** — choose a looper length that divides the total bars evenly.
+**"the loops don't line up"** — choose a looper length that divides the total bars evenly.
 
 **The save button is greyed out** — the loop is longer than 20 seconds. Make the looper length shorter.
 
@@ -28,7 +28,7 @@ when storage is nearly full. Free some space or use a normal window, then reload
 
 # Known limitations
 - Hardware playback on a real K.O.-AMP 35 has not been tested by this project's automated checks; file
-  compatibility is checked against the official web tool (see [TESTING.md](TESTING.md)).
+  the file's loop data is checked against a known-good loop file (see [TESTING.md](TESTING.md)).
 - Tempo detection is tuned for music with a beat; very rubato or beatless material may need manual ½ / ×2.
 - MP3/FLAC/OGG/M4A support depends on the browser (desktop apps: Chromium decoders: MP3, FLAC, OGG, M4A/AAC all work).
 - Unsigned builds show a first-run warning on macOS and Windows until code-signing certificates are added.
