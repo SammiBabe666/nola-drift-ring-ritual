@@ -134,7 +134,13 @@ jobs:
         run: |
           $setup = Get-ChildItem release/*-setup.exe | Select-Object -First 1
           Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
-          $installed = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Nola Drift Ring Ritual.exe' | Select-Object -First 1
+          # The silent installer can hand off to a child process and return early: wait up to 2 minutes for it to finish.
+          $installed = $null
+          for ($i = 0; $i -lt 60 -and -not $installed; $i++) {
+            Start-Sleep -Seconds 2
+            $installed = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Nola Drift Ring Ritual.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          }
+          Start-Sleep -Seconds 5
           if (-not $installed) { throw 'installed app not found' }
           "installed at $($installed.FullName)"
           $lnk = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter 'Nola Drift Ring Ritual*.lnk' | Select-Object -First 1
