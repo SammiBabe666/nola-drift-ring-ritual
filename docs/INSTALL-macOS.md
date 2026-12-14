@@ -4,7 +4,7 @@ Works on Apple Silicon (M1 and later) and Intel Macs, macOS 11 Big Sur or newer.
 
 ## DMG (recommended)
 1. Download `Nola-Drift-Ring-Ritual-<version>-mac-universal.dmg` from the
-   [FX Hub](https://fx.noladrift.com/ring-ritual.html) or the [releases page](https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases).
+   [FX Hub](https://fx.noladrift.com/ring-ritual.html) or the [releases page](https://github.com/SammiBabe666/nola-drift-ring-ritual/releases).
 2. Open it and drag **Nola Drift Ring Ritual** into **Applications**.
 3. Open it from Applications.
 

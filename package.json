@@ -6,7 +6,7 @@
   "author": "Nola Drift",
   "license": "MIT",
   "homepage": "https://fx.noladrift.com/ring-ritual.html",
-  "repository": "github:SammiBabe666/ND-TE-unofficial-offline-loopset-tool-",
+  "repository": "github:SammiBabe666/nola-drift-ring-ritual",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {

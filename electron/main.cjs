@@ -105,7 +105,7 @@ function buildMenu() {
     { role: 'help', submenu: [
       { label: 'How it works', click: send('help') },
       { label: 'Nola Drift FX Hub', click: () => shell.openExternal('https://fx.noladrift.com/ring-ritual.html') },
-      { label: 'Source code', click: () => shell.openExternal('https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-') },
+      { label: 'Source code', click: () => shell.openExternal('https://github.com/SammiBabe666/nola-drift-ring-ritual') },
     ] },
   ]));
 }

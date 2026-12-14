@@ -10,7 +10,7 @@ tool, and it keeps working with the internet switched off.
 
 > A tool you can take into the dark, disconnect from the world, and still make something beautiful.
 
-**Get it:** [fx.noladrift.com/ring-ritual.html](https://fx.noladrift.com/ring-ritual.html) · [all releases](https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases)
+**Get it:** [fx.noladrift.com/ring-ritual.html](https://fx.noladrift.com/ring-ritual.html) · [all releases](https://github.com/SammiBabe666/nola-drift-ring-ritual/releases)
 
 | Edition | Download | Guide |
 |---|---|---|
