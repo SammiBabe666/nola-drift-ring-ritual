@@ -1,0 +1,196 @@
+name: Release
+
+# Push a version tag (v1.0.0, v1.0.1 ...) to build, check and publish every edition.
+# If any build or check fails, nothing is published.
+#
+# Optional signing secrets (never stored in the repository):
+#   macOS:   MAC_CSC_LINK, MAC_CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+#   Windows: WIN_CSC_LINK, WIN_CSC_KEY_PASSWORD
+# Without them the apps are built unsigned (macOS: ad-hoc signed) and the release notes say so.
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'existing tag to (re)build, e.g. v1.0.0'
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.TAG }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: Tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$TAG"
+      - run: npm test
+      - name: Browser edition
+        run: |
+          npm run build:web
+          npm run build:hub
+          V=$(node -p "require('./package.json').version")
+          (cd dist/web && zip -qr "../../Nola-Drift-Offline-Loopset-$V-browser.zip" .)
+      - name: Desktop smoke test (Linux)
+        run: |
+          node scripts/make-test-wav.mjs smoke-in.wav
+          ND_LOOPSET_SMOKE="$PWD/smoke-in.wav" ND_LOOPSET_SMOKE_OUT="$PWD/smoke-out.wav" xvfb-run -a npx electron --no-sandbox . | tee smoke.log
+          grep -q 'ND_SMOKE {"ok":true' smoke.log
+      - uses: actions/upload-artifact@v4
+        with: { name: browser, path: '*-browser.zip', if-no-files-found: error }
+
+  mac:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.TAG }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run build:web
+      - name: Build universal DMG and ZIP
+        env:
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$CSC_LINK" ] && [ -n "$APPLE_ID" ]; then
+            echo "signing with Developer ID and notarizing"
+            npx electron-builder --mac --universal --publish never -c.mac.notarize=true
+            echo "signed" > mac-signing.txt
+          else
+            echo "no signing secrets: ad-hoc signature only"
+            unset CSC_LINK CSC_KEY_PASSWORD
+            ND_ADHOC_SIGN=1 CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac --universal --publish never -c.mac.identity=null -c.mac.hardenedRuntime=false
+            echo "unsigned" > mac-signing.txt
+          fi
+      - name: Check the app (signature, both architectures, smoke test)
+        run: |
+          APP="$(ls -d release/mac-universal/*.app | head -1)"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          BIN="$APP/Contents/MacOS/$(defaults read "$PWD/$APP/Contents/Info" CFBundleExecutable)"
+          lipo -archs "$BIN" | tee archs.txt; grep -q x86_64 archs.txt; grep -q arm64 archs.txt
+          node scripts/make-test-wav.mjs smoke-in.wav
+          ND_LOOPSET_SMOKE="$PWD/smoke-in.wav" ND_LOOPSET_SMOKE_OUT="$PWD/smoke-out.wav" "$BIN" | tee smoke.log
+          grep -q 'ND_SMOKE {"ok":true' smoke.log
+      - name: Check the DMG opens and holds the app
+        run: |
+          DMG="$(ls release/*.dmg | head -1)"
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/ndmnt "$DMG"
+          ls /tmp/ndmnt; test -d "/tmp/ndmnt/Nola Drift Offline Loopset.app"
+          hdiutil detach /tmp/ndmnt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: |
+            release/*.dmg
+            release/*.zip
+            mac-signing.txt
+          if-no-files-found: error
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.TAG }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run build:web
+      - name: Build installer and portable EXE
+        shell: bash
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          if [ -n "$WIN_CSC_LINK" ]; then export CSC_LINK="$WIN_CSC_LINK" CSC_KEY_PASSWORD="$WIN_CSC_KEY_PASSWORD"; echo signed > win-signing.txt
+          else export CSC_IDENTITY_AUTO_DISCOVERY=false; echo unsigned > win-signing.txt; fi
+          npx electron-builder --win --x64 --publish never
+      - name: Smoke test the unpacked app
+        shell: pwsh
+        run: |
+          node scripts/make-test-wav.mjs smoke-in.wav
+          $exe = Get-ChildItem release/win-unpacked/*.exe | Where-Object { $_.Name -notmatch 'Uninstall' } | Select-Object -First 1
+          $env:ND_LOOPSET_SMOKE = "$PWD\smoke-in.wav"; $env:ND_LOOPSET_SMOKE_OUT = "$PWD\smoke-out.wav"; $env:ND_LOOPSET_SMOKE_REPORT = "$PWD\smoke.json"
+          $p = Start-Process -FilePath $exe.FullName -PassThru -Wait
+          Get-Content smoke.json
+          if ($p.ExitCode -ne 0) { throw "smoke test failed ($($p.ExitCode))" }
+      - name: Install silently, smoke test the installed app, uninstall
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem release/*-setup.exe | Select-Object -First 1
+          Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
+          $installed = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Nola Drift Offline Loopset.exe' | Select-Object -First 1
+          if (-not $installed) { throw 'installed app not found' }
+          "installed at $($installed.FullName)"
+          $lnk = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter 'Nola Drift Offline Loopset*.lnk' | Select-Object -First 1
+          if (-not $lnk) { throw 'start menu shortcut not found' }
+          $env:ND_LOOPSET_SMOKE = "$PWD\smoke-in.wav"; $env:ND_LOOPSET_SMOKE_OUT = "$PWD\smoke-out2.wav"; $env:ND_LOOPSET_SMOKE_REPORT = "$PWD\smoke2.json"
+          $p = Start-Process -FilePath $installed.FullName -PassThru -Wait
+          Get-Content smoke2.json
+          if ($p.ExitCode -ne 0) { throw "installed app smoke test failed" }
+          $un = Get-ChildItem $installed.DirectoryName -Filter 'Uninstall*.exe' | Select-Object -First 1
+          Start-Process -FilePath $un.FullName -ArgumentList '/S' -Wait
+          Start-Sleep -Seconds 5
+          if (Test-Path $installed.FullName) { throw 'uninstall left the app behind' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            release/*-setup.exe
+            release/*-portable.exe
+            win-signing.txt
+          if-no-files-found: error
+
+  publish:
+    needs: [test, mac, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.TAG }}' }
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - name: Validate artifacts and write checksums
+        run: |
+          set -e
+          V="${TAG#v}"; mkdir -p out
+          for f in \
+            "artifacts/mac/release/Nola-Drift-Offline-Loopset-$V-mac-universal.dmg" \
+            "artifacts/mac/release/Nola-Drift-Offline-Loopset-$V-mac-universal.zip" \
+            "artifacts/windows/release/Nola-Drift-Offline-Loopset-$V-win-x64-setup.exe" \
+            "artifacts/windows/release/Nola-Drift-Offline-Loopset-$V-win-x64-portable.exe" \
+            "artifacts/browser/Nola-Drift-Offline-Loopset-$V-browser.zip"; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+            test "$(stat -c%s "$f")" -gt 100000 || { echo "too small: $f"; exit 1; }
+            cp "$f" out/
+          done
+          (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          MAC=$(cat artifacts/mac/mac-signing.txt); WIN=$(cat artifacts/windows/win-signing.txt)
+          NOTES="docs/release-notes/$TAG.md"; test -f "$NOTES" || NOTES=/dev/null
+          { cat "$NOTES"; echo; echo "### Signing"; echo "- macOS: $MAC$( [ "$MAC" = unsigned ] && echo ' (ad-hoc signed, not notarized; see docs/INSTALL-macOS.md)')";
+            echo "- Windows: $WIN$( [ "$WIN" = unsigned ] && echo ' (SmartScreen may warn; see docs/INSTALL-Windows.md)')";
+            echo; echo "### Checksums (SHA-256)"; echo '```'; cat out/SHA256SUMS.txt; echo '```'; } > body.md
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: Nola Drift Offline Loopset ${{ env.TAG }}
+          body_path: body.md
+          files: out/*
+          make_latest: true
+          fail_on_unmatched_files: true
