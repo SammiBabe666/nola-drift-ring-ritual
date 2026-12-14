@@ -1,0 +1,112 @@
+{
+  "name": "nola-drift-offline-loopset",
+  "productName": "Nola Drift Offline Loopset",
+  "version": "1.0.0",
+  "description": "Prepare loops for the K.O.-AMP 35 looper, offline. An independent Nola Drift tool.",
+  "author": "Nola Drift",
+  "license": "MIT",
+  "homepage": "https://fx.noladrift.com/loopset.html",
+  "repository": "github:SammiBabe666/ND-TE-unofficial-offline-loopset-tool-",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "build:hub": "node scripts/build-web.mjs --hub",
+    "test": "node --test tests/*.test.mjs",
+    "start": "npm run build:web && electron .",
+    "serve": "npm run build:web && node scripts/serve.mjs dist/web",
+    "dist:mac": "npm run build:web && electron-builder --mac --universal --publish never",
+    "dist:win": "npm run build:web && electron-builder --win --x64 --publish never",
+    "dist:linux": "npm run build:web && electron-builder --linux dir --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.noladrift.offlineloopset",
+    "productName": "Nola Drift Offline Loopset",
+    "copyright": "\u00a9 Nola Drift",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "dist/web/**",
+      "package.json",
+      "LICENSE"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "wav",
+          "aif",
+          "aiff"
+        ],
+        "name": "Audio file",
+        "role": "Viewer"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "Nola-Drift-Offline-Loopset-${version}-mac-universal.${ext}",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "title": "Nola Drift Offline Loopset ${version}"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nola Drift Offline Loopset",
+      "uninstallDisplayName": "Nola Drift Offline Loopset",
+      "artifactName": "Nola-Drift-Offline-Loopset-${version}-win-x64-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Nola-Drift-Offline-Loopset-${version}-win-x64-portable.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Audio"
+    },
+    "afterPack": "build/after-pack.cjs"
+  }
+}
