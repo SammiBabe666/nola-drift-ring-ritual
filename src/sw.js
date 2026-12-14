@@ -1,9 +1,9 @@
-// Nola Drift Offline Loopset · service worker.
+// Nola Drift Ring Ritual · service worker.
 // The build step (scripts/build-web.mjs) fills in VERSION and the list of files to keep offline.
 const VERSION = '__BUILD_VERSION__';
 const ASSETS = __ASSET_LIST__;
 const OPTIONAL = __OPTIONAL_LIST__; // nice to have offline, never required (e.g. the hub's privacy banner)
-const CACHE = `nd-loopset-${VERSION}`;
+const CACHE = `nd-ringritual-${VERSION}`;
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -16,7 +16,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('nd-loopset-') && k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('nd-ringritual-') && k !== CACHE) await caches.delete(k);
     await self.clients.claim();
     for (const client of await self.clients.matchAll()) client.postMessage({ type: 'offline-status', ready: await allCached(), version: VERSION });
   })());

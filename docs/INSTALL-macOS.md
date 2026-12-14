@@ -3,9 +3,9 @@
 Works on Apple Silicon (M1 and later) and Intel Macs, macOS 11 Big Sur or newer. One universal app runs natively on both.
 
 ## DMG (recommended)
-1. Download `Nola-Drift-Offline-Loopset-<version>-mac-universal.dmg` from the
-   [FX Hub](https://fx.noladrift.com/loopset.html) or the [releases page](https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases).
-2. Open it and drag **Nola Drift Offline Loopset** into **Applications**.
+1. Download `Nola-Drift-Ring-Ritual-<version>-mac-universal.dmg` from the
+   [FX Hub](https://fx.noladrift.com/ring-ritual.html) or the [releases page](https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases).
+2. Open it and drag **Nola Drift Ring Ritual** into **Applications**.
 3. Open it from Applications.
 
 ## ZIP
@@ -17,7 +17,7 @@ Unless the release notes say *signed and notarized*, the app is not signed with 
 
 1. Try to open the app once and close the warning.
 2. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to
-   *"Nola Drift Offline Loopset" was blocked*.
+   *"Nola Drift Ring Ritual" was blocked*.
 3. Confirm with your password. From then on it opens normally.
 
 (On macOS 14 and older you can also Control-click the app → **Open** → **Open**.)
@@ -29,4 +29,4 @@ The app never needs the internet. Install it, disconnect, keep working.
 
 ## Removing it
 Drag the app to the Trash. Its one settings file (your last save folder) is in
-`~/Library/Application Support/Nola Drift Offline Loopset/`.
+`~/Library/Application Support/Nola Drift Ring Ritual/`.

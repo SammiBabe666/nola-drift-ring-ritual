@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!--HUB_HEAD-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nola Drift Offline Loopset</title>
+<title>Nola Drift Ring Ritual</title>
 <meta name="description" content="Prepare your own loops for the K.O.-AMP 35 looper, offline. Load a track, set the looper length, save a 48 kHz WAV that the looper syncs to. An unofficial Nola Drift tool.">
 <meta name="theme-color" content="#0d0c0e">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; frame-src https://www.googletagmanager.com">
@@ -39,7 +39,7 @@
     <a class="mark" href="#" aria-label="Nola Drift"><img src="assets/nd-wordmark.png" alt="Nola Drift" width="600" height="379"></a>
     <div class="title">
       <span class="eyebrow">static oracle tools · no.35</span>
-      <h1>offline loopset</h1>
+      <h1>ring ritual</h1>
     </div>
     <div class="status">
       <span class="led" id="offline-led" data-state="idle" aria-hidden="true"></span>
@@ -56,7 +56,7 @@
   <main class="device" id="device">
     <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
     <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
-    <div class="plate-label" aria-hidden="true">nola drift · loop set · for the k.o.–amp 35 looper</div>
+    <div class="plate-label" aria-hidden="true">nola drift · ring ritual · loops for the ep‑35 usb drive</div>
 
     <section class="controls" aria-label="loop settings">
       <button type="button" class="key load" id="load-btn">
@@ -104,7 +104,7 @@
           <ol>
             <li><b>load a sound file</b><br>tempo and bars are found for you</li>
             <li><b>set the looper length</b> in bars</li>
-            <li><b>save the file</b> to your ep‑plug drive</li>
+            <li><b>save the file</b> to your usb drive</li>
           </ol>
           <p class="adjust">if needed you can adjust:<br>· beats per bar: 3 or 4<br>· the found tempo (half or double)<br>· total bars</p>
           <p class="drop-hint">or drop a file anywhere</p>
@@ -133,12 +133,12 @@
         <div class="knob" id="vol" role="slider" tabindex="0" aria-label="preview volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span class="pointer"></span></div>
         <span class="knob-label">volume</span>
       </div>
-      <button type="button" class="key save" id="save-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>save to ep‑plug</span></button>
+      <button type="button" class="key save" id="save-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>save to usb drive</span></button>
     </section>
   </main>
 
   <footer class="foot">
-    <span><b>nola drift offline loopset</b> · <span id="version"></span> · works without the internet</span>
+    <span><b>nola drift ring ritual</b> · <span id="version"></span> · works without the internet</span>
     <span>an independent community passion project. not affiliated with, sponsored by, or endorsed by teenage engineering. all product names and trademarks belong to their respective owners.</span>
   </footer>
 </div>
@@ -147,7 +147,7 @@
 
 <dialog id="help" aria-labelledby="help-h">
   <h2 id="help-h">how it works</h2>
-  <p>the k.o.–amp 35 plays loops from its ep‑plug usb drive, and its looper can lock onto them. this tool makes a file the looper understands: a 48 kHz wav that knows its own tempo and where the loop wraps.</p>
+  <p>the k.o.–amp 35 plays loops from the usb drive, and its looper can lock onto them. this tool makes a file the looper understands: a 48 kHz wav that knows its own tempo and where the loop wraps.</p>
   <ol>
     <li><b>load track.</b> pick a wav (or aiff, mp3, flac where your system can read it), or drop it on the window. it must be at least 10 seconds long. anything that isn't 48 kHz is converted for you.</li>
     <li><b>listen.</b> press play (or space). the screen shows the loop: the bright part is one loop, the thin lines show where each repeat starts.</li>
@@ -155,7 +155,7 @@
     <li><b>beats per bar.</b> most music counts 4 (one‑two‑three‑four). if it sways like a waltz (one‑two‑three), choose 3.</li>
     <li><b>tempo.</b> how fast the track is, in beats per minute. it is read from the file or found by listening. if the loop feels twice too fast or slow, press ½ or ×2. <b>detect tempo</b> listens again.</li>
     <li><b>total bars.</b> how long the track is, in bars. when the looper length divides it evenly, the saved file is trimmed or padded with silence to a whole number of loops.</li>
-    <li><b>save to ep‑plug.</b> the file is named like <code>mytrack_120bpm_4bars.wav</code>. save it onto the ep‑plug drive (or anywhere, then copy it over).</li>
+    <li><b>save to usb drive.</b> the file is named like <code>mytrack_120bpm_4bars.wav</code>. save it onto the usb drive (or anywhere, then copy it over).</li>
   </ol>
   <p class="small">nothing leaves your device. files are read and written locally.</p>
   <form method="dialog"><button class="key">close</button></form>
@@ -166,7 +166,7 @@
   <dl class="keys">
     <dt>space</dt><dd>play / stop</dd>
     <dt>o</dt><dd>load track</dd>
-    <dt>s</dt><dd>save to ep‑plug</dd>
+    <dt>s</dt><dd>save to usb drive</dd>
     <dt>[ ]</dt><dd>looper length down / up</dd>
     <dt>- =</dt><dd>total bars down / up</dd>
     <dt>3 4</dt><dd>beats per bar</dd>
@@ -180,11 +180,11 @@
 
 <dialog id="about" aria-labelledby="about-h">
   <h2 id="about-h">about</h2>
-  <p><b>nola drift offline loopset</b> <span id="about-version"></span></p>
+  <p><b>nola drift ring ritual</b> <span id="about-version"></span></p>
   <p>a tool you can take into the dark, disconnect from the world, and still make something beautiful.</p>
   <p>made by nola drift (sammibabe666). original code under the mit license; artwork © nola drift.</p>
-  <p class="small">nola drift offline loopset is an independent community passion project. it is not affiliated with, sponsored by, or endorsed by teenage engineering. all product names and trademarks belong to their respective owners. this license covers the original code only and grants no rights to teenage engineering firmware, software, branding or other intellectual property. it reproduces the observable behaviour of the k.o.–amp 35 loop set web tool; no teenage engineering code, sounds or graphics are included.</p>
-  <p class="small"><a href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-" target="_blank" rel="noopener">source code</a> · <a href="https://fx.noladrift.com/loopset.html" target="_blank" rel="noopener">fx hub page</a></p>
+  <p class="small">nola drift ring ritual is an independent community passion project. it is not affiliated with, sponsored by, or endorsed by teenage engineering. all product names and trademarks belong to their respective owners. this license covers the original code only and grants no rights to teenage engineering firmware, software, branding or other intellectual property. it reproduces the observable behaviour of the k.o.–amp 35 loop set web tool; no teenage engineering code, sounds or graphics are included.</p>
+  <p class="small"><a href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-" target="_blank" rel="noopener">source code</a> · <a href="https://fx.noladrift.com/ring-ritual.html" target="_blank" rel="noopener">fx hub page</a></p>
   <form method="dialog"><button class="key">close</button></form>
 </dialog>
 

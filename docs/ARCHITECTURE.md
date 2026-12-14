@@ -17,7 +17,7 @@ src/
     dsp-worker.js             runs prepare/detect on a background thread
   sw.js, manifest.webmanifest offline support for the browser edition
 electron/
-  main.cjs                    desktop shell: serves src as app://loopset/, native dialogs, menu, smoke test
+  main.cjs                    desktop shell: serves src as app://ringritual/, native dialogs, menu, smoke test
   preload.cjs                 the only bridge: openAudio, saveAudio, menu and "open with" events
 scripts/build-web.mjs         copies src → dist/web (desktop + plain hosting) or dist/hub (FX Hub, adds GTM)
 ```

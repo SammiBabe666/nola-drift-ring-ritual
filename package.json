@@ -1,11 +1,11 @@
 {
-  "name": "nola-drift-offline-loopset",
-  "productName": "Nola Drift Offline Loopset",
-  "version": "1.0.1",
+  "name": "nola-drift-ring-ritual",
+  "productName": "Nola Drift Ring Ritual",
+  "version": "1.1.0",
   "description": "Prepare loops for the K.O.-AMP 35 looper, offline. An independent Nola Drift tool.",
   "author": "Nola Drift",
   "license": "MIT",
-  "homepage": "https://fx.noladrift.com/loopset.html",
+  "homepage": "https://fx.noladrift.com/ring-ritual.html",
   "repository": "github:SammiBabe666/ND-TE-unofficial-offline-loopset-tool-",
   "type": "module",
   "main": "electron/main.cjs",
@@ -24,8 +24,8 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.noladrift.offlineloopset",
-    "productName": "Nola Drift Offline Loopset",
+    "appId": "com.noladrift.ringritual",
+    "productName": "Nola Drift Ring Ritual",
     "copyright": "\u00a9 Nola Drift",
     "directories": {
       "output": "release",
@@ -65,13 +65,13 @@
           ]
         }
       ],
-      "artifactName": "Nola-Drift-Offline-Loopset-${version}-mac-universal.${ext}",
+      "artifactName": "Nola-Drift-Ring-Ritual-${version}-mac-universal.${ext}",
       "hardenedRuntime": true,
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist"
     },
     "dmg": {
-      "title": "Nola Drift Offline Loopset ${version}"
+      "title": "Nola Drift Ring Ritual ${version}"
     },
     "win": {
       "icon": "build/icon.ico",
@@ -96,12 +96,12 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Nola Drift Offline Loopset",
-      "uninstallDisplayName": "Nola Drift Offline Loopset",
-      "artifactName": "Nola-Drift-Offline-Loopset-${version}-win-x64-setup.${ext}"
+      "shortcutName": "Nola Drift Ring Ritual",
+      "uninstallDisplayName": "Nola Drift Ring Ritual",
+      "artifactName": "Nola-Drift-Ring-Ritual-${version}-win-x64-setup.${ext}"
     },
     "portable": {
-      "artifactName": "Nola-Drift-Offline-Loopset-${version}-win-x64-portable.${ext}"
+      "artifactName": "Nola-Drift-Ring-Ritual-${version}-win-x64-portable.${ext}"
     },
     "linux": {
       "icon": "build/icon.png",

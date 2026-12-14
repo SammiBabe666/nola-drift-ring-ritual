@@ -1,10 +1,10 @@
 # The browser edition
 
-Open **[fx.noladrift.com/loopset/app/](https://fx.noladrift.com/loopset/app/)**. It works in current Chrome, Edge,
+Open **[fx.noladrift.com/ring-ritual/app/](https://fx.noladrift.com/ring-ritual/app/)**. It works in current Chrome, Edge,
 Safari and Firefox, on computers, phones and tablets.
 
 ## Install it like an app (optional)
-- **Chrome / Edge (computer):** the install icon at the right of the address bar, or menu → *Install Nola Drift Offline Loopset*.
+- **Chrome / Edge (computer):** the install icon at the right of the address bar, or menu → *Install Nola Drift Ring Ritual*.
 - **Android (Chrome):** menu → *Add to Home screen* / *Install app*.
 - **iPhone / iPad (Safari):** Share → *Add to Home Screen*.
 - **Firefox (computer):** no install option; it still works offline in a normal tab.
@@ -25,7 +25,7 @@ When there's a new version, a **new version · reload** button appears next to t
 ## Browser differences
 | | Chrome / Edge | Safari | Firefox |
 |---|---|---|---|
-| Save straight to the EP-plug drive | yes (save window) | Downloads folder | Downloads folder |
+| Save straight to the USB drive | yes (save window) | Downloads folder | Downloads folder |
 | MP3 / M4A input | yes | yes | MP3 yes, M4A varies |
 | FLAC / OGG input | yes | FLAC yes, OGG varies | yes |
 | Install as an app | yes | Home Screen (iOS) / Dock (macOS 14+) | no |

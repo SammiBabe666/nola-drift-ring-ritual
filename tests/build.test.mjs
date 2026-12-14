@@ -30,5 +30,5 @@ test('hub build: carries GTM-NVW5WT8J once, consent first, privacy banner, canon
   assert.ok(html.indexOf("gtag('consent','default'") < html.indexOf("'dataLayer','GTM-NVW5WT8J'"));
   assert.match(html, /<body>\s*<!--[^>]*-->\s*<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=GTM-NVW5WT8J"/);
   assert.match(html, /<script src="\/hub\/consent\.js\?v=2"/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/fx\.noladrift\.com\/loopset\/app\/index\.html">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/fx\.noladrift\.com\/ring-ritual\/app\/index\.html">/);
 });

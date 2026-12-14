@@ -1,5 +1,5 @@
-// Nola Drift Offline Loopset · desktop app (macOS and Windows).
-// Serves the same browser edition from inside the app (app://loopset/), with native file dialogs.
+// Nola Drift Ring Ritual · desktop app (macOS and Windows).
+// Serves the same browser edition from inside the app (app://ringritual/), with native file dialogs.
 // Nothing here talks to the network.
 const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, net, shell } = require('electron');
 const path = require('node:path');
@@ -38,10 +38,10 @@ function sendOpen(file) {
 }
 
 // ---------- smoke test (CI and release checks only) ----------
-// ND_LOOPSET_SMOKE=/path/in.wav ND_LOOPSET_SMOKE_OUT=/path/out.wav runs the real app: it opens the file the way
+// ND_RITUAL_SMOKE=/path/in.wav ND_RITUAL_SMOKE_OUT=/path/out.wav runs the real app: it opens the file the way
 // "Open With" does, saves through the real save handler, checks the saved file, prints one JSON line and exits.
 async function smoke() {
-  const input = process.env.ND_LOOPSET_SMOKE, output = process.env.ND_LOOPSET_SMOKE_OUT;
+  const input = process.env.ND_RITUAL_SMOKE, output = process.env.ND_RITUAL_SMOKE_OUT;
   const result = { ok: false, steps: [] };
   const step = (s) => result.steps.push(s);
   const js = (code) => win.webContents.executeJavaScript(code, true);
@@ -68,23 +68,23 @@ async function smoke() {
     result.ok = true;
   } catch (e) { result.error = e.message; }
   process.stdout.write(`ND_SMOKE ${JSON.stringify(result)}\n`);
-  if (process.env.ND_LOOPSET_SMOKE_REPORT) await fs.writeFile(process.env.ND_LOOPSET_SMOKE_REPORT, JSON.stringify(result, null, 2)).catch(() => {});
+  if (process.env.ND_RITUAL_SMOKE_REPORT) await fs.writeFile(process.env.ND_RITUAL_SMOKE_REPORT, JSON.stringify(result, null, 2)).catch(() => {});
   app.exit(result.ok ? 0 : 1);
 }
 
 function createWindow() {
   win = new BrowserWindow({
     width: 1240, height: 880, minWidth: 380, minHeight: 600, backgroundColor: '#0d0c0e', show: false,
-    title: 'Nola Drift Offline Loopset',
+    title: 'Nola Drift Ring Ritual',
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   });
   win.once('ready-to-show', () => win.show());
   win.webContents.on('did-finish-load', () => { while (pendingOpen.length) sendOpen(pendingOpen.shift()); });
   // links open in the system browser; the app itself never navigates away
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
-  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://loopset/')) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://ringritual/')) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
   win.webContents.session.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
-  win.loadURL('app://loopset/index.html');
+  win.loadURL('app://ringritual/index.html');
   win.on('closed', () => { win = null; });
 }
 
@@ -95,7 +95,7 @@ function buildMenu() {
     ...(mac ? [{ role: 'appMenu' }] : []),
     { label: 'File', submenu: [
       { label: 'Load Track…', accelerator: 'CmdOrCtrl+O', click: send('open') },
-      { label: 'Save to EP-Plug…', accelerator: 'CmdOrCtrl+S', click: send('save') },
+      { label: 'Save to USB Drive…', accelerator: 'CmdOrCtrl+S', click: send('save') },
       { type: 'separator' },
       mac ? { role: 'close' } : { role: 'quit' },
     ] },
@@ -104,7 +104,7 @@ function buildMenu() {
     { role: 'windowMenu' },
     { role: 'help', submenu: [
       { label: 'How it works', click: send('help') },
-      { label: 'Nola Drift FX Hub', click: () => shell.openExternal('https://fx.noladrift.com/loopset.html') },
+      { label: 'Nola Drift FX Hub', click: () => shell.openExternal('https://fx.noladrift.com/ring-ritual.html') },
       { label: 'Source code', click: () => shell.openExternal('https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-') },
     ] },
   ]));
@@ -126,7 +126,7 @@ ipcMain.handle('save-audio', async (_e, name, bytes) => {
   const safe = path.basename(name).replace(/[\\/:*?"<>|]+/g, '_');
   const s = await readSettings();
   const r = await dialog.showSaveDialog(win, {
-    title: 'Save to EP-Plug', buttonLabel: 'Save',
+    title: 'Save to USB Drive', buttonLabel: 'Save',
     defaultPath: path.join(s.lastSaveDir || app.getPath('documents'), safe),
     filters: [{ name: 'WAV audio', extensions: ['wav'] }],
   });
@@ -146,7 +146,7 @@ app.on('second-instance', (_e, argv) => {
 app.whenReady().then(() => {
   protocol.handle('app', async (req) => {
     const url = new URL(req.url);
-    if (url.host !== 'loopset') return new Response('not found', { status: 404 });
+    if (url.host !== 'ringritual') return new Response('not found', { status: 404 });
     const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
     const file = path.normalize(path.join(WEB_ROOT, rel));
     if (!file.startsWith(WEB_ROOT + path.sep)) return new Response('forbidden', { status: 403 });
@@ -155,7 +155,7 @@ app.whenReady().then(() => {
   });
   buildMenu();
   createWindow();
-  if (process.env.ND_LOOPSET_SMOKE) { win.webContents.once('did-finish-load', smoke); return; }
+  if (process.env.ND_RITUAL_SMOKE) { win.webContents.once('did-finish-load', smoke); return; }
   if (process.platform !== 'darwin') sendOpen(process.argv.slice(1).find((a) => AUDIO_EXT.includes(path.extname(a).slice(1).toLowerCase())));
   app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWindow(); });
 });

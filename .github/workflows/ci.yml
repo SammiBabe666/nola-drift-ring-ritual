@@ -30,6 +30,6 @@ jobs:
       - name: Desktop smoke test (Linux)
         run: |
           node scripts/make-test-wav.mjs smoke-in.wav
-          ND_LOOPSET_SMOKE="$PWD/smoke-in.wav" ND_LOOPSET_SMOKE_OUT="$PWD/smoke-out.wav" \
+          ND_RITUAL_SMOKE="$PWD/smoke-in.wav" ND_RITUAL_SMOKE_OUT="$PWD/smoke-out.wav" \
             xvfb-run -a npx electron --no-sandbox . | tee smoke.log
           grep -q 'ND_SMOKE {"ok":true' smoke.log

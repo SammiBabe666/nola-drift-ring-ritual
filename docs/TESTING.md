@@ -15,7 +15,7 @@ Nothing is marked passed without having been run.
 | Tempo detection (90, 100, 120, 128, 140, 87.5 bpm patterns; silence refused) | passed | `tests/dsp.test.mjs` |
 | Load pipeline: conversion, float WAV, AIFF, decoded audio, <10 s refused | passed | `tests/dsp.test.mjs` |
 | Browser build caches every file; no outside requests; hub build carries GTM correctly | passed | `tests/build.test.mjs` |
-| Desktop app (Linux, xvfb): opens a file, analyses, saves through the native save handler, file checked | passed | CI `ND_LOOPSET_SMOKE` |
+| Desktop app (Linux, xvfb): opens a file, analyses, saves through the native save handler, file checked | passed | CI `ND_RITUAL_SMOKE` |
 
 ## Browser edition (headless Chrome, 14 Dec 2026)
 | Check | Status |

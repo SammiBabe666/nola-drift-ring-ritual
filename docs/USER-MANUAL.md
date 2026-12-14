@@ -1,6 +1,6 @@
 # User manual
 
-The K.O.-AMP 35 plays tracks from its EP-plug USB drive, and its looper can lock onto them. This tool turns any
+The K.O.-AMP 35 plays tracks from the USB drive, and its looper can lock onto them. This tool turns any
 track into a file the looper understands: a 48 kHz WAV that knows its own tempo and where the loop wraps around.
 You don't need to know any music theory to use it. Every number is something you can hear.
 
@@ -15,7 +15,7 @@ You don't need to know any music theory to use it. Every number is something you
  │ total bars      [◀]   16    [▶]  │   └───────────────────────────────────────────────┘
  │ [ detect tempo ]                 │
  └──────────────────────────────────┘
- [ ▶ play ]   hear: (whole file) (one loop)   ( volume knob )   [ save to ep-plug ]
+ [ ▶ play ]   hear: (whole file) (one loop)   ( volume knob )   [ save to usb drive ]
 ```
 
 ## Step by step
@@ -60,13 +60,13 @@ You only need these when the loop doesn't sound right.
   long silent tail or a pickup at the start.
 - **Detect tempo** listens to the track again and resets the tempo to what it hears.
 
-### 5. Save to EP-plug
-Press **save to ep-plug** (or **S**). The file is named like `mytrack_120bpm_4bars.wav`
+### 5. Save to USB drive
+Press **save to usb drive** (or **S**). The file is named like `mytrack_120bpm_4bars.wav`
 (the tempo and the looper length are in the name).
 
-- **Desktop app:** a save window opens. Pick your EP-plug drive. Next time it remembers where you saved.
-- **Chrome / Edge on a computer:** a save window opens too; pick the EP-plug drive.
-- **Safari / Firefox:** the file goes to your Downloads folder; copy it to the EP-plug drive.
+- **Desktop app:** a save window opens. Pick your USB drive. Next time it remembers where you saved.
+- **Chrome / Edge on a computer:** a save window opens too; pick the USB drive.
+- **Safari / Firefox:** the file goes to your Downloads folder; copy it to the USB drive.
 - **Phone / tablet:** the share sheet opens: save it to Files, then copy it over.
 
 When the looper length fits the track evenly, the saved file is trimmed (or has a little silence added at the end)
@@ -77,7 +77,7 @@ so it's exactly a whole number of loops. Otherwise the audio is saved at its ful
 |---|---|
 | space | play / stop |
 | O (or Ctrl/Cmd+O) | load track |
-| S (or Ctrl/Cmd+S) | save to ep-plug |
+| S (or Ctrl/Cmd+S) | save to usb drive |
 | [ and ] | looper length down / up |
 | - and = | total bars down / up |
 | 3 and 4 | beats per bar |

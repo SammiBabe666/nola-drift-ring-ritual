@@ -3,11 +3,11 @@
 Windows 10 or 11, 64-bit. You don't need to install anything else.
 
 ## Installer (recommended)
-1. Download `Nola-Drift-Offline-Loopset-<version>-win-x64-setup.exe`.
+1. Download `Nola-Drift-Ring-Ritual-<version>-win-x64-setup.exe`.
 2. Run it. Choose where to install it (or keep the default) and whether you want a desktop shortcut.
-3. Start it from the **Start menu** → *Nola Drift Offline Loopset*.
+3. Start it from the **Start menu** → *Nola Drift Ring Ritual*.
 
-To uninstall: **Settings → Apps → Installed apps → Nola Drift Offline Loopset → Uninstall**.
+To uninstall: **Settings → Apps → Installed apps → Nola Drift Ring Ritual → Uninstall**.
 
 ## Portable
 `…-win-x64-portable.exe` runs without installing. Put it anywhere (even on a USB stick) and double-click it.

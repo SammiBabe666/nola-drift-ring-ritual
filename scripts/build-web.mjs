@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the browser edition from src/.
 //   node scripts/build-web.mjs            -> dist/web  (plain: desktop app and any static host)
-//   node scripts/build-web.mjs --hub      -> dist/hub  (for fx.noladrift.com/loopset/app/: adds the Nola Drift
+//   node scripts/build-web.mjs --hub      -> dist/hub  (for fx.noladrift.com/ring-ritual/app/: adds the Nola Drift
 //                                                       Google Tag Manager container, privacy banner and canonical)
 // No bundler: the source files are copied as they are, and the service worker gets its file list and version.
 import { createHash } from 'node:crypto';
@@ -13,7 +13,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const hub = process.argv.includes('--hub');
 const OUT = join(ROOT, 'dist', hub ? 'hub' : 'web');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-export const HUB_URL = 'https://fx.noladrift.com/loopset/app/';
+export const HUB_URL = 'https://fx.noladrift.com/ring-ritual/app/';
 const GTM = 'GTM-NVW5WT8J';
 
 rmSync(OUT, { recursive: true, force: true });
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${GTM}');</script>
 <!-- End Google Tag Manager -->
 <link rel="canonical" href="${HUB_URL}index.html">
-<meta property="og:title" content="Nola Drift Offline Loopset">
+<meta property="og:title" content="Nola Drift Ring Ritual">
 <meta property="og:description" content="Prepare your own loops for the K.O.-AMP 35 looper, offline.">
 <meta property="og:image" content="${HUB_URL}icons/icon-512.png">`;
   const body = `<!-- Google Tag Manager (noscript) -->

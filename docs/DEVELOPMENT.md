@@ -15,8 +15,8 @@ npm run dist:win       # on Windows: installer + portable EXE into release/
 Runs the real app, opens a file the way "Open With" does, saves through the real save handler and checks the file:
 ```sh
 node scripts/make-test-wav.mjs smoke-in.wav
-ND_LOOPSET_SMOKE=$PWD/smoke-in.wav ND_LOOPSET_SMOKE_OUT=$PWD/smoke-out.wav npx electron .
-# prints: ND_SMOKE {"ok":true,...}   (exit code 0 / 1; ND_LOOPSET_SMOKE_REPORT=file.json also writes it to a file)
+ND_RITUAL_SMOKE=$PWD/smoke-in.wav ND_RITUAL_SMOKE_OUT=$PWD/smoke-out.wav npx electron .
+# prints: ND_SMOKE {"ok":true,...}   (exit code 0 / 1; ND_RITUAL_SMOKE_REPORT=file.json also writes it to a file)
 ```
 
 ## Releasing
@@ -31,7 +31,7 @@ of that passes, publishes a GitHub release with the DMG, ZIP, setup EXE, portabl
 `SHA256SUMS.txt`. A failure anywhere publishes nothing.
 
 The FX Hub page reads the latest release from GitHub when it loads, so new versions appear there without editing
-the hub. The browser edition on the hub is updated by copying `dist/hub/` into the hub repository's `loopset/app/`.
+the hub. The browser edition on the hub is updated by copying `dist/hub/` into the hub repository's `ring-ritual/app/`.
 
 ## Signing (optional)
 Add repository secrets (Settings → Secrets and variables → Actions); never commit certificates.
