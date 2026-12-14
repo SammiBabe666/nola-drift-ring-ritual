@@ -72,6 +72,10 @@ Press **save to usb drive** (or **S**). The file is named like `mytrack_120bpm_4
 When the looper length fits the track evenly, the saved file is trimmed (or has a little silence added at the end)
 so it's exactly a whole number of loops. Otherwise the audio is saved at its full length.
 
+### 6. Next: stage 2 (optional)
+To change how the drive plays your tracks (autoplay, shuffle, loop / oneshot / normal, volume), press
+**stage 2 · configure your usb** at the top. See the [USB Configurator guide](USB-CONFIGURATOR.md).
+
 ## Keyboard
 | key | does |
 |---|---|

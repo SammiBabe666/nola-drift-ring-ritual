@@ -65,6 +65,18 @@ async function smoke() {
     if (bytes.toString('latin1', 0, 4) !== 'RIFF' || !tag('smpl') || !tag('acid')) throw new Error('saved file is not a loop wav');
     if (bytes.readUInt32LE(24) !== 48000) throw new Error('saved file is not 48 kHz');
     step(`saved ${bytes.length} bytes to ${output}`);
+    // stage 2: open the usb configurator, check its live file, save it through the real handler
+    const jsonOut = output.replace(/\.wav$/i, '') + '-usb.json';
+    await win.loadURL('app://ringritual/usb/index.html');
+    await until("document.readyState === 'complete' && !!window.ndUsbConfig");
+    await js("document.querySelector('#shuffle').click(); document.querySelector('[data-mode=normal]').click(); true");
+    dialog.showSaveDialog = async () => ({ canceled: false, filePath: jsonOut });
+    await js("document.querySelector('#save-btn').click(); true");
+    await until("/saved /.test(document.querySelector('#message').textContent)");
+    const saved = JSON.parse(await fs.readFile(jsonOut, 'utf8'));
+    const want = { autoplay: true, shuffle: true, playmode: 'normal', volume: 90 };
+    if (JSON.stringify(saved) !== JSON.stringify(want)) throw new Error(`usb settings file was ${JSON.stringify(saved)}`);
+    step(`stage 2 saved ${jsonOut}`);
     result.ok = true;
   } catch (e) { result.error = e.message; }
   process.stdout.write(`ND_SMOKE ${JSON.stringify(result)}\n`);
@@ -94,12 +106,16 @@ function buildMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(mac ? [{ role: 'appMenu' }] : []),
     { label: 'File', submenu: [
-      { label: 'Load Track…', accelerator: 'CmdOrCtrl+O', click: send('open') },
-      { label: 'Save to USB Drive…', accelerator: 'CmdOrCtrl+S', click: send('save') },
+      { label: 'Open (track in stage 1, settings file in stage 2)…', accelerator: 'CmdOrCtrl+O', click: send('open') },
+      { label: 'Save (loop in stage 1, settings file in stage 2)…', accelerator: 'CmdOrCtrl+S', click: send('save') },
       { type: 'separator' },
       mac ? { role: 'close' } : { role: 'quit' },
     ] },
     { role: 'editMenu' },
+    { label: 'Go', submenu: [
+      { label: 'Stage 1 · Prepare Your Audio', accelerator: 'CmdOrCtrl+1', click: () => win && win.loadURL('app://ringritual/index.html') },
+      { label: 'Stage 2 · Configure Your USB', accelerator: 'CmdOrCtrl+2', click: () => win && win.loadURL('app://ringritual/usb/index.html') },
+    ] },
     { label: 'View', submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { type: 'separator' }, { role: 'togglefullscreen' }] },
     { role: 'windowMenu' },
     { role: 'help', submenu: [
@@ -134,6 +150,26 @@ ipcMain.handle('save-audio', async (_e, name, bytes) => {
   const target = r.filePath.toLowerCase().endsWith('.wav') ? r.filePath : `${r.filePath}.wav`;
   await fs.writeFile(target, bytes);
   await writeSettings({ ...s, lastSaveDir: path.dirname(target) });
+  return target;
+});
+
+// Stage 2: the usb drive's playback settings file. Only valid JSON holding the four documented settings is written.
+const USB_KEYS = ['autoplay', 'shuffle', 'playmode', 'volume'];
+ipcMain.handle('save-json', async (_e, name, text) => {
+  if (typeof name !== 'string' || typeof text !== 'string' || text.length > 4096) throw new Error('nothing to save');
+  let data; try { data = JSON.parse(text); } catch { throw new Error('not valid json'); }
+  if (!data || Array.isArray(data) || typeof data !== 'object' || Object.keys(data).join() !== USB_KEYS.join()) throw new Error('not a usb settings file');
+  const safe = path.basename(name).replace(/[\\/:*?"<>|]+/g, '_');
+  const s = await readSettings();
+  const r = await dialog.showSaveDialog(win, {
+    title: 'Save USB settings file', buttonLabel: 'Save',
+    defaultPath: path.join(s.lastJsonDir || s.lastSaveDir || app.getPath('documents'), safe),
+    filters: [{ name: 'JSON settings', extensions: ['json'] }],
+  });
+  if (r.canceled || !r.filePath) return null;
+  const target = r.filePath.toLowerCase().endsWith('.json') ? r.filePath : `${r.filePath}.json`;
+  await fs.writeFile(target, text, 'utf8');
+  await writeSettings({ ...s, lastJsonDir: path.dirname(target) });
   return target;
 });
 

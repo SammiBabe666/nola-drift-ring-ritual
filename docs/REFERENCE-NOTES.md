@@ -32,3 +32,25 @@ the interface is an original Nola Drift design.
 - "Hear one loop" mode, a volume knob with a protective limiter, a waveform showing the loop, each repeat,
   cut-off audio and added silence.
 - Saves straight to a chosen folder (desktop, Chrome/Edge), share sheet on phones.
+
+## USB drive settings file (stage 2)
+Source: Teenage Engineering, K.O.-AMP 35 user guide, section 15.2 "usb–drive" → "json file"
+(teenage.engineering/guides/ep-35), read on 14 December 2026.
+
+| Documented | Implemented in |
+|---|---|
+| A JSON file in the drive's root folder adjusts how the drive plays its tracks | `src/usb/` page text, `docs/USB-CONFIGURATOR.md` |
+| Four parameters, example `{"autoplay": true, "shuffle": false, "playmode": "loop", "volume": 90}` | `core/usbconfig.js` `KEYS`, `DEFAULTS` |
+| autoplay: true or false; starts playing the moment the drive is inserted | `validate`, toggle |
+| shuffle: true or false; randomises which tracks play, on both the A side and the B side | `validate`, toggle |
+| playmode: "loop" (played repeatedly), "oneshot" (played to completion, then stops), "normal" (played to completion, then the next track) | `PLAYMODES`, choice cards |
+| volume: any number between 0 and 100; how loud the loops play relative to other inputs | `validate` (whole numbers only, see below), slider + box |
+| Mode button: once = next loop, twice = previous, hold = stop, press = start; the current loop plays indefinitely until changed | explanation text only |
+
+### Not documented (so not implemented)
+- **The settings file's name.** The guide says "the json file found in the root folder" without naming it. The download
+  name is a placeholder until the person types the real name or opens the drive's file (whose name is then kept).
+- **Folder layout / A and B sides on disk.** Not documented, so no folder instructions and no ZIP packaging.
+- **Volume decimals.** The guide says "any number between 0 and 100". The configurator writes whole numbers only, which
+  are always inside that range; decimals are refused rather than rounded.
+- **Behaviour on hardware.** Not tested on a K.O.-AMP 35.

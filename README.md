@@ -18,7 +18,15 @@ tool, and it keeps working with the internet switched off.
 | Windows 10/11 (64-bit) | `…-win-x64-setup.exe` (installer) or `…-portable.exe` | [docs/INSTALL-Windows.md](docs/INSTALL-Windows.md) |
 | Browser (any modern browser, installable) | [fx.noladrift.com/ring-ritual/app/](https://fx.noladrift.com/ring-ritual/app/) | [docs/INSTALL-browser.md](docs/INSTALL-browser.md) |
 
-## In three steps
+## Two stages
+| | |
+|---|---|
+| **Stage 1 · Prepare your audio** | Ring Ritual: make loops the looper locks onto, and save them. |
+| **Stage 2 · Configure your USB** | The K.O.-AMP 35 USB Configurator: make the drive's playback settings file (autoplay, shuffle, playmode, volume) without writing any JSON. Use it after stage 1, or on its own if your audio is ready. [Guide](docs/USB-CONFIGURATOR.md) |
+
+The settings file is **one shared set of settings for the whole drive**, not a setting per loop.
+
+## Stage 1 in three steps
 1. **Load track** — a WAV (AIFF, MP3, FLAC also work where your system can read them), at least 10 seconds long.
    It's converted to 48 kHz if it isn't already. The tempo is read from the file or found by listening.
 2. **Set the looper length** in bars. Aim for 5–20 seconds; the screen warns you when it's too long, too short, or
@@ -26,10 +34,10 @@ tool, and it keeps working with the internet switched off.
 3. **Save to USB drive** — you get `yourtrack_120bpm_4bars.wav`. Put it on the USB drive.
 
 Adjust if needed: beats per bar (3 or 4), the found tempo (half or double), total bars.
-Full guide: **[docs/USER-MANUAL.md](docs/USER-MANUAL.md)**.
+Full guide: **[docs/USER-MANUAL.md](docs/USER-MANUAL.md)**. Then, if you want to change how the drive plays: **stage 2**, [docs/USB-CONFIGURATOR.md](docs/USB-CONFIGURATOR.md).
 
 ## Documentation
-- [User manual](docs/USER-MANUAL.md) · [Offline use](docs/INSTALL-browser.md#offline) · [Troubleshooting and known limitations](docs/TROUBLESHOOTING.md)
+- [User manual](docs/USER-MANUAL.md) · [USB Configurator guide](docs/USB-CONFIGURATOR.md) · [Offline use](docs/INSTALL-browser.md#offline) · [Troubleshooting and known limitations](docs/TROUBLESHOOTING.md)
 - [Loop file format](docs/FILE-FORMAT.md) · [How it's built](docs/ARCHITECTURE.md) · [Reference notes](docs/REFERENCE-NOTES.md)
 - [Development and releases](docs/DEVELOPMENT.md) · [Testing report](docs/TESTING.md) · [Release notes](docs/release-notes/)
 

@@ -15,12 +15,22 @@ src/
     loopmath.js               bars, looper-length suggestion, warnings, controls, file names
     prepare.js                load pipeline: decode → convert → analyse
     dsp-worker.js             runs prepare/detect on a background thread
-  sw.js, manifest.webmanifest offline support for the browser edition
+  usb/                        stage 2, the K.O.-AMP 35 USB Configurator (its own page, separate from app.js)
+    index.html, usb.css       its face (shares styles.css and the stage navigation)
+    usb.js                    controls, live preview, import, save/copy, optional track list
+  core/usbconfig.js           the four documented settings: defaults, validation, JSON text, summary, import
+  sw.js, manifest.webmanifest offline support for the browser edition (covers both stages)
 electron/
   main.cjs                    desktop shell: serves src as app://ringritual/, native dialogs, menu, smoke test
-  preload.cjs                 the only bridge: openAudio, saveAudio, menu and "open with" events
-scripts/build-web.mjs         copies src → dist/web (desktop + plain hosting) or dist/hub (FX Hub, adds GTM)
+  preload.cjs                 the only bridge: openAudio, saveAudio, saveJson, menu and "open with" events
+scripts/build-web.mjs         copies src → dist/web (desktop + plain hosting) or dist/hub (FX Hub, adds GTM to every page)
 ```
+
+## Two stages, kept apart
+Stage 1 (`index.html` + `app.js`) and stage 2 (`usb/index.html` + `usb/usb.js`) are separate pages. They share the
+stylesheet, the version number and the WAV reader (stage 2 uses it only to recognise prepared loops in its optional
+track list). Neither imports the other's controller, so a change to one can't break the other. The desktop app's
+`save-json` handler writes only valid JSON with exactly the four documented keys.
 
 ## Audio safety
 The tool never generates or processes sound beyond conversion, so there is no feedback path. Preview output goes

@@ -16,6 +16,9 @@ Nothing is marked passed without having been run.
 | Load pipeline: conversion, float WAV, AIFF, decoded audio, <10 s refused | passed | `tests/dsp.test.mjs` |
 | Browser build caches every file; no outside requests; hub build carries GTM correctly | passed | `tests/build.test.mjs` |
 | Desktop app (Linux, xvfb): opens a file, analyses, saves through the native save handler, file checked | passed | CI `ND_RITUAL_SMOKE` |
+| USB Configurator: defaults equal TE's example; all 1,212 accepted combinations give valid JSON with only the four keys; invalid values refused, never written; volume box never rounds or clamps; summary built from choices; import keeps good values and lists every problem; file-name check | passed | `tests/usbconfig.test.mjs` |
+| Hub build: GTM, consent, banner and canonical on both pages; both stages cached offline; stages link to each other | passed | `tests/build.test.mjs` |
+| Desktop app stage 2 (Linux, xvfb): opens the configurator, changes settings, saves through the native `save-json` handler, file content checked | passed | CI `ND_RITUAL_SMOKE` (run locally 14 Dec 2026 too) |
 
 ## Browser edition (headless Chrome, 14 Dec 2026)
 | Check | Status |
@@ -28,6 +31,25 @@ Nothing is marked passed without having been run.
 | 5-second file refused with "file too short" | passed |
 | Network switched off → reload → app starts → load and analyse a track | passed |
 | Phone layout (390×844): no sideways scrolling, all controls reachable | passed |
+
+## USB Configurator, browser (headless Chrome, 14 Dec 2026, 39 checks)
+| Check | Status |
+|---|---|
+| Stage 1 still: offline ready, loads a 44.1 kHz WAV, 128 bpm / 16 bars / 4-bar looper, saves `night_128bpm_4bars.wav` (48 kHz, acid chunk) | passed |
+| Stage nav both ways; stage 2 opens without running stage 1 | passed |
+| Default preview and summary; required explanation visible; "how does this work?" opens | passed |
+| Toggles, playmode cards (click and arrow keys), slider and number box all update the preview and the summary | passed |
+| Volume 150, 4.5, empty, "loud", -2: error shown, preview marked not valid, slider unchanged, download refused, focus moves to the box | passed |
+| Reset to defaults | passed |
+| Download: exact file text, name taken from the file-name box; bad name (.txt) flagged | passed |
+| Copy to clipboard gives the same text | passed |
+| Opening an existing .json: valid values kept, its name kept, bad values and unknown keys listed | passed |
+| Track list: a stage 1 export recognised (tempo, looper bars), a plain WAV, an unsupported file warned; every row shows the same shared settings | passed |
+| "understanding json" dialog | passed |
+| Network off: stage 2 opens from `usb/` and `usb/index.html`, light says offline ready | passed |
+| Phone (390×844): no sideways scrolling on either stage; taps work | passed |
+| No console errors | passed |
+| The settings file read by a real K.O.-AMP 35 | **not tested** (no hardware) |
 
 ## Compatibility with the official web tool (14 Dec 2026)
 | Check | Status |
@@ -51,6 +73,7 @@ universal app.
 
 ## Not tested
 - Playback of saved files on a real K.O.-AMP 35 with the K.O.-PEDAL looper (no hardware in the test setup).
+- The USB Configurator's settings file on a real K.O.-AMP 35 (matches TE's published guide; no hardware to confirm).
 - Cross-machine project transfer: not applicable; the only thing this tool writes is the WAV itself, which is the
   same bytes on every platform (the same code writes it everywhere).
 - iOS Safari and Firefox by hand.
