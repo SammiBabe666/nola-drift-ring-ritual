@@ -6,7 +6,8 @@
 
 Load a track, choose how many bars the looper repeats, and save a 48 kHz WAV that the K.O.-AMP 35
 looper locks onto. It's an original Nola Drift tool, written from scratch with its own rules, and it keeps working
-with the internet switched off. It contains no Teenage Engineering code.
+with the internet switched off. It contains no Teenage Engineering code
+([self-audit and compliance note](COMPLIANCE.md)).
 
 > A tool you can take into the dark, disconnect from the world, and still make something beautiful.
 
