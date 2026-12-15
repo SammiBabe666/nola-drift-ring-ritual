@@ -20,7 +20,7 @@ test('web build: every file is cached for offline, no outside connections', () =
   for (const f of list) if (f !== './') assert.ok(existsSync(join(out, f)), `${f} exists`);
   assert.ok(!/__BUILD_VERSION__|__ASSET_LIST__/.test(sw));
   for (const page of [html, readFileSync(join(out, 'usb/index.html'), 'utf8')])
-    assert.ok(!/googletagmanager|google-analytics|https?:\/\/(?!github\.com|fx\.noladrift\.com|www\.w3\.org)/.test(page.replace(/href="https:\/\/(github\.com|fx\.noladrift\.com)[^"]*"/g, '')), 'desktop/web build has no outside requests');
+    assert.ok(!/googletagmanager|google-analytics|https?:\/\/(?!github\.com|fx\.noladrift\.com|www\.w3\.org)/.test(page.replace(/href="https:\/\/(github\.com|fx\.noladrift\.com|noladrift\.com)[^"]*"/g, '')), 'desktop/web build has no outside requests');
 });
 
 test('hub build: every page carries GTM-NVW5WT8J once, consent first, privacy banner, its own canonical', () => {
@@ -34,6 +34,13 @@ test('hub build: every page carries GTM-NVW5WT8J once, consent first, privacy ba
     assert.match(html, /<body[^>]*>\s*<!--[^>]*-->\s*<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=GTM-NVW5WT8J"/);
     assert.match(html, /<script src="\/hub\/consent\.js\?v=2"/);
     assert.ok(html.includes(`<link rel="canonical" href="https://fx.noladrift.com/ring-ritual/app/${page}">`), page);
+  }
+});
+
+test('the Nola Drift wordmark goes to noladrift.com on both stages, in a new tab', () => {
+  for (const page of ['src/index.html', 'src/usb/index.html']) {
+    const html = readFileSync(join(ROOT, page), 'utf8');
+    assert.match(html, /<a class="mark" href="https:\/\/noladrift\.com\/" target="_blank" rel="noopener"/, page);
   }
 });
 
