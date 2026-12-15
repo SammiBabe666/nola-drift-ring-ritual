@@ -134,16 +134,21 @@ jobs:
         run: |
           $setup = Get-ChildItem release/*-setup.exe | Select-Object -First 1
           # /currentuser: as an administrator, a silent install may otherwise go to Program Files for all users.
-          $inst = Start-Process -FilePath $setup.FullName -ArgumentList '/S', '/currentuser' -PassThru -Wait
-          "installer exit code $($inst.ExitCode)"
-          # The silent installer can hand off to a child process and return early: wait up to 3 minutes for it to finish.
+          # The installer sometimes crashes on GitHub's Windows machines before doing anything (0xC0000005), so it
+          # gets up to three tries. The check still passes only if the app really installs, starts and works.
           $roots = @("$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)}) | Where-Object { $_ -and (Test-Path $_) }
           $installed = $null
-          for ($i = 0; $i -lt 90 -and -not $installed; $i++) {
-            Start-Sleep -Seconds 2
-            foreach ($r in $roots) {
-              $installed = Get-ChildItem $r -Recurse -Depth 2 -Filter 'Nola Drift Ring Ritual.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
-              if ($installed) { break }
+          for ($try = 1; $try -le 3 -and -not $installed; $try++) {
+            $inst = Start-Process -FilePath $setup.FullName -ArgumentList '/S', '/currentuser' -PassThru -Wait
+            "install try ${try}: installer exit code $($inst.ExitCode)"
+            # The silent installer can hand off to a child process and return early: wait up to 2 minutes for it.
+            for ($i = 0; $i -lt 60 -and -not $installed; $i++) {
+              Start-Sleep -Seconds 2
+              foreach ($r in $roots) {
+                $installed = Get-ChildItem $r -Recurse -Depth 2 -Filter 'Nola Drift Ring Ritual.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+                if ($installed) { break }
+              }
+              if ($inst.ExitCode -ne 0 -and $i -ge 5) { break } # it crashed: don't wait the full 2 minutes
             }
           }
           Start-Sleep -Seconds 5
