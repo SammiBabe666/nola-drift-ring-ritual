@@ -51,7 +51,7 @@ React; Ring Ritual uses none of them and has no dependencies.
 
 ## USB drive settings file (stage 2)
 Source: Teenage Engineering, K.O.-AMP 35 user guide, section 15.2 "usb–drive" → "json file"
-(teenage.engineering/guides/ep-35), read on 14 December 2026.
+(teenage.engineering/guides/ep-35), read on 14 December 2026 and again on 16 December 2026.
 
 | Documented | Implemented in |
 |---|---|
@@ -62,10 +62,14 @@ Source: Teenage Engineering, K.O.-AMP 35 user guide, section 15.2 "usb–drive" 
 | playmode: "loop" (played repeatedly), "oneshot" (played to completion, then stops), "normal" (played to completion, then the next track) | `PLAYMODES`, choice cards |
 | volume: any number between 0 and 100; how loud the loops play relative to other inputs | `validate` (whole numbers only, see below), slider + box |
 | Mode button: once = next loop, twice = previous, hold = stop, press = start; the current loop plays indefinitely until changed | explanation text only |
+| Ordinary audio files on the drive auto-loop and can be played along with; files must be prepared in the loop set tool only to sync with the looper | "two stages, two different jobs" on the page, `docs/USB-CONFIGURATOR.md` §2 |
 
 ### Not documented (so not implemented)
-- **The settings file's name.** The guide says "the json file found in the root folder" without naming it. The download
-  name is a placeholder until the person types the real name or opens the drive's file (whose name is then kept).
+- **The settings file's name.** The guide says "the json file found in the root folder" without naming it. Since 1.2.2
+  the configurator always names the file `playback.json`. That name is **community-confirmed, not documented**: it comes
+  from real-world reports in r/teenageengineering, where a user with Loop Set playback problems confirmed that naming
+  the JSON file `playback` resolved the filename question. It is not attributed to Teenage Engineering anywhere in the
+  tool or the docs. (Before 1.2.2 the download name was a placeholder the person had to replace.)
 - **Folder layout / A and B sides on disk.** Not documented, so no folder instructions and no ZIP packaging.
 - **Volume decimals.** The guide says "any number between 0 and 100". The configurator writes whole numbers only, which
   are always inside that range; decimals are refused rather than rounded.

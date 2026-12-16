@@ -23,7 +23,7 @@ with the internet switched off. It contains no Teenage Engineering code
 | | |
 |---|---|
 | **Stage 1 · Prepare your audio** | Ring Ritual: make loops the looper locks onto, and save them. |
-| **Stage 2 · Configure your USB** | The K.O.-AMP 35 USB Configurator: make the drive's playback settings file (autoplay, shuffle, playmode, volume) without writing any JSON. Use it after stage 1, or on its own if your audio is ready. [Guide](docs/USB-CONFIGURATOR.md) |
+| **Stage 2 · Configure your USB** | The K.O.-AMP 35 USB Configurator: make the drive's playback settings file, `playback.json` (autoplay, shuffle, playmode, volume), without writing any JSON. Use it after stage 1, or on its own if your audio is ready. [Guide](docs/USB-CONFIGURATOR.md) |
 
 The settings file is **one shared set of settings for the whole drive**, not a setting per loop.
 

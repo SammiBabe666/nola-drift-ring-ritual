@@ -6,91 +6,141 @@ Stage 2 of Nola Drift Ring Ritual: the **K.O.-AMP 35 USB Configurator**.
 - Desktop apps: the **stage 2 · configure your usb** button at the top, or **Go → Stage 2** (Ctrl/Cmd + 2).
 
 ## 1. What it does
-The K.O.-AMP 35's USB drive keeps a small settings file. The amp reads it to decide how to play the drive. The
-configurator lets you pick those settings with switches and a slider, checks them, and gives you the file. You don't
-need to know any JSON.
+The K.O.-AMP 35's USB drive reads a small settings file called **`playback.json`** from the top level (root) of the
+drive. The amp uses it to decide how to play the drive. The configurator lets you pick those settings with switches and
+a slider, checks them, and gives you the file. You don't need to know any JSON.
 
 It does **not** touch your audio, and it does **not** change your amp or your drive by itself. You copy the file onto
 the drive yourself (section 7).
 
-## 2. When to use it
+## 2. Two stages, two different jobs
 ```
-stage 1 · prepare your audio      →      stage 2 · configure your usb
-ring ritual: loops and export             this guide: playback settings file
+stage 1 · loop set preparation       →      stage 2 · usb playback configuration
+ring ritual: loops for the looper            this guide: playback.json
 ```
-Normally you prepare your loops in stage 1 first, then come here. If your audio is already ready, you can open stage 2
-straight away. Nothing in stage 2 needs stage 1 to be run again.
+- **Stage 1 (Loop Set preparation)** prepares audio loops for the K.O.-AMP 35's **looper**, so they stay in sync with
+  the backing track.
+- **Stage 2 (USB playback configuration)** controls **how the drive plays** the tracks stored on it.
+
+They are different functions. **You don't have to put every audio file through stage 1 just to make it play.**
+Teenage Engineering's guide says ordinary audio files on the drive loop on their own and can be used to play along
+with. Only files that need to sync with the amp's looper must be prepared in stage 1.
 
 ## 3. What each setting means
-Every setting and value comes from Teenage Engineering's K.O.-AMP 35 user guide, section 15.2 "usb–drive" → "json file".
+These four settings, their values and their defaults come from Teenage Engineering's K.O.-AMP 35 user guide, section
+15.2 "usb–drive" → "json file".
 
 | Setting | Choices | Default | What it does |
 |---|---|---|---|
-| **autoplay** | on / off | on | **On:** plug the drive in and it plays straight away. **Off:** it waits; press the amp's mode button to start playback. |
-| **shuffle** | on / off | off | **On:** tracks play in a random order. Teenage Engineering says this applies to both the A side and the B side. |
-| **volume** | 0 to 100 | 90 | How loud the drive plays compared with the amp's other inputs. 0 is the lowest, 100 the highest. |
-| **playmode** | loop / oneshot / normal | loop | What happens when the track that's playing reaches its end (see below). |
+| **autoplay** | on / off | on | Whether playback starts by itself when the drive is plugged in. **Off:** nothing plays until you press the amp's mode button once. |
+| **shuffle** | on / off | off | Randomizes the track order across **both USB sides**, the A side and the B side. |
+| **volume** | 0 to 100 | 90 | The drive's playback level, compared with the amp's other inputs. |
+| **playmode** | loop / oneshot / normal | loop | What happens when the current track finishes (section 4). |
 
-Playmode, in Teenage Engineering's words, put simply:
-- **loop**: the track is played repeatedly.
-- **oneshot**: the track plays to the end, then playback stops.
-- **normal**: the track plays to the end, then the next track plays automatically.
+## 4. The three playmodes, in plain words
+- **loop**: the track that's playing **repeats**. It keeps repeating until you change tracks yourself with the amp's
+  mode button (press once for the next track, twice for the previous one). It does **not** mean the whole drive plays
+  as one continuous loop.
+- **oneshot**: the selected track plays **once**, to the end, and then playback **stops**.
+- **normal**: the current track plays to the end, then the **next track starts automatically**.
 
-## 4. USB-wide settings and track behaviour (the important part)
-The settings file holds **one shared set of settings for the whole drive**. It is not a list of settings for each loop.
+Want the drive to play through all its tracks? Choose **normal**, not loop.
 
-- **A · USB-wide playback settings: autoplay, shuffle, volume.** One value for everything on the drive.
-- **B · Track playback behaviour: playmode.** A rule for what happens when *whichever track is playing* reaches its
-  end. It's the same rule for every track.
+## 5. USB-wide settings, not per-track settings (the important part)
+`playback.json` holds **one shared set of settings for the whole drive**. It is not a list of settings for each file.
+
+- **autoplay, shuffle and volume** describe the drive as a whole.
+- **playmode** is one rule for what happens when *whichever track is playing* finishes. It's the same rule for every
+  track.
 
 So you can't make one track loop and another play once, or give one track a different volume. The documented format
 has no place to say that. If you add your tracks to the optional list on the page, every row shows the same shared
 settings so you can see this for yourself.
 
-## 5. Why "loop" repeats the current track, not the whole collection
-**Loop** means: when the track that's playing reaches its end, that same track starts again, until you change it.
+## 6. The live preview and "what your drive will do"
+Above the preview the page shows the file's name, **playback.json**, and the note: *"This is your K.O.-AMP 35 USB
+playback configuration. It contains playback instructions, not audio files."* The preview below it is the exact file
+you'll get, and it changes the moment you change a setting. With the defaults:
 
-It does **not** mean all your loops play at the same time, and it does **not** join everything on the drive into one
-long piece that repeats. To move to the next track while looping, press the amp's **mode** button once (press it
-twice for the previous track; hold it to stop).
+```json
+{
+  "autoplay": true,
+  "shuffle": false,
+  "playmode": "loop",
+  "volume": 90
+}
+```
 
-## 6. How to download the file
-1. Set the four settings. The sentence under **what your drive will do** is written from your choices: read it.
-2. Check the **file name on your drive** box (section 7).
-3. Press **download .json**. Desktop app and Chrome/Edge open a save window (you can pick the USB drive directly).
-   Safari and Firefox put it in Downloads. Phones open the share sheet.
+**What your drive will do** turns your choices into plain sentences, for example:
+- loop: *"Your current track will repeat until you manually change tracks."*
+- oneshot: *"Your current track will play once and then stop."*
+- normal: *"Your current track will finish and the next track will start automatically."*
 
-Also on the page:
-- **copy json** puts the text on your clipboard, for pasting into the existing file.
-- **open the drive's file** loads the settings file that's already on your drive, shows its settings, and keeps its
-  exact name for saving. Anything in it that isn't one of the four documented settings, or isn't an allowed value, is
-  listed on screen before you save. Nothing is changed quietly.
+It also says whether playback starts by itself (autoplay), whether the order is randomized across both sides
+(shuffle), and the volume.
+
+### Download, copy, open
+- **download playback.json** always saves a file named exactly `playback.json` (never `playback.json.json`). Desktop
+  app and Chrome/Edge open a save window (you can pick the USB drive directly). Safari and Firefox put it in Downloads.
+  Phones open the share sheet. If your computer already has a `playback.json` in Downloads it may name the new one
+  `playback (1).json`: rename it to `playback.json` before copying it to the drive.
+- **copy json** puts the text on your clipboard, for pasting into an existing `playback.json`.
+- **open an existing .json** loads a settings file you already have so you can inspect it. Anything that isn't one of
+  the four documented settings, or isn't an allowed value, is listed on screen. If the file you opened has a
+  different name, the page tells you; whatever you download is still named `playback.json`.
 - **reset to defaults** goes back to autoplay on, shuffle off, loop, volume 90.
 
-If the volume box holds something that isn't a whole number from 0 to 100, the page says what's wrong and won't save
-until you fix it. It never rounds or clamps the number for you.
+Before any file is offered, its text is generated, read back and checked: it is always valid JSON with exactly the four
+settings. If the volume box holds something that isn't a whole number from 0 to 100, the page says what's wrong and
+won't save until you fix it. It never rounds or clamps the number for you.
 
-## 7. Where to put the file
-What Teenage Engineering's guide says: the settings live in a **.json file in the root folder** of the USB drive (the top
-level, not inside another folder), and you adjust playback by changing that file.
+## 7. Putting it on the drive
+1. Prepare your audio using Ring Ritual.
+2. Download the generated `playback.json`.
+3. Connect your USB drive to your computer.
+4. Place `playback.json` directly in the **root directory** of the USB drive: the top level, not inside another
+   folder. If a `playback.json` is already there, **back it up first**, then replace it.
+5. Copy your prepared audio files onto the drive using the A-side and B-side layout your drive already has.
+6. Safely eject the drive.
+7. Connect the USB drive to the K.O.-AMP 35's EP-plug port.
+8. Test playback.
 
-1. Plug the drive into your computer and **back up** the .json file in its top folder.
-2. **Replace** it with your new file: same name, same place.
-3. Copy your audio onto the drive the way you normally do. Teenage Engineering lists mp3, wav and aiff.
-4. Eject the drive safely and plug it into the amp's ep-plug port.
+Teenage Engineering's guide says the drive has an A side and a B side (flip the drive to hear the other side). It does
+not document folder names or a directory layout, so the configurator doesn't invent any and doesn't build a ZIP of a
+ready-made drive.
 
-The guide does not print the settings file's name, so the configurator doesn't guess one. The download name starts as
-`usb-playback-settings.json` only as a placeholder: type your drive's file name in the box, or use **open the drive's
-file** so the name is copied for you.
+## 8. Why wasn't my USB playing correctly?
+The right file name is one important requirement, but not the only one. Common mistakes:
+- **The wrong JSON file name.** It needs to be exactly `playback.json`. Watch for `playback (1).json`, or a hidden
+  extra ending such as `playback.json.txt` or `playback.json.json` (turn on "show file extensions" to check).
+- **The file is inside a folder** instead of the root of the drive.
+- **The JSON is incorrectly formatted.** A missing comma or quote can stop the file being read. Open it on the page to
+  check it, or download a fresh one.
+- **The playback mode doesn't match what you wanted.** Loop repeats one track; it doesn't play through the drive.
+- **Loop Set preparation confused with USB playback configuration.** Stage 1 prepares loops for the looper; stage 2
+  sets how the drive plays.
+- **The drive wasn't safely ejected**, so the file may not have finished saving.
 
-## 8. What it can't do (yet)
+## 9. Where each piece of information comes from
+| What | Source | Status |
+|---|---|---|
+| The four settings, their values, defaults and example | Teenage Engineering's K.O.-AMP 35 guide, 15.2 | Officially documented |
+| What loop, oneshot and normal do; shuffle covering both sides; mode button presses | Teenage Engineering's K.O.-AMP 35 guide, 15 | Officially documented |
+| A JSON file in the drive's root folder controls playback | Teenage Engineering's K.O.-AMP 35 guide, 15.2 | Officially documented |
+| Ordinary audio files loop on their own; looper-synced files need loop set preparation | Teenage Engineering's K.O.-AMP 35 guide, 15 | Officially documented |
+| The file's name is `playback.json` | Community-reported, r/teenageengineering: a user with playback problems confirmed naming the file `playback` resolved it | Community-confirmed, **not** printed in the official guide |
+| Whether each side of the drive needs its own `playback.json` | Not documented | Unknown |
+| The generated file working on a physical K.O.-AMP 35 | Not tested by this project | Untested |
+
+## 10. What it can't do (yet)
 - **Per-track or per-loop settings.** The documented format has one value per setting for the whole drive.
-- **Folder layout.** Teenage Engineering doesn't document which folders hold the A side and the B side, so the
-  configurator gives no folder instructions and doesn't build a ZIP of a ready-made drive.
-- **Hardware confirmation.** The file matches Teenage Engineering's published guide exactly, but it hasn't been tried on
-  a real K.O.-AMP 35 by this project yet.
+- **Folder layout.** Not documented, so no folder instructions and no ZIP of a ready-made drive.
+- **Hardware confirmation.** This project hasn't tested the file on a real K.O.-AMP 35 yet.
 
 ## A little about JSON
 JSON is a plain-text way of writing settings that devices can read. A **name** says what's being set, a **value**
 says how: `"playmode": "loop"`. It holds settings, never audio. The configurator writes it for you, correctly formatted.
 On the page, the **understanding json** button explains this in more detail.
+
+*An independent community passion project. Nola Drift is not affiliated with, sponsored by, or endorsed by Teenage
+Engineering.*

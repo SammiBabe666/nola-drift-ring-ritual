@@ -16,7 +16,7 @@ Nothing is marked passed without having been run.
 | Load pipeline: conversion, float WAV, AIFF, decoded audio, <5 s refused | passed | `tests/dsp.test.mjs` |
 | Browser build caches every file; no outside requests; hub build carries GTM correctly | passed | `tests/build.test.mjs` |
 | Desktop app (Linux, xvfb): opens a file, analyses, saves through the native save handler, file checked | passed | CI `ND_RITUAL_SMOKE` |
-| USB Configurator: defaults equal TE's example; all 1,212 accepted combinations give valid JSON with only the four keys; invalid values refused, never written; volume box never rounds or clamps; summary built from choices; import keeps good values and lists every problem; file-name check | passed | `tests/usbconfig.test.mjs` |
+| USB Configurator: defaults equal TE's example; all 1,212 accepted combinations give valid JSON with only the four keys; invalid values refused, never written; volume box never rounds or clamps; each playmode writes its own value; behaviour preview built from choices; import keeps good values and lists every problem; file name is always `playback.json` (never `.json.json`) | passed | `tests/usbconfig.test.mjs` |
 | Hub build: GTM, consent, banner and canonical on both pages; both stages cached offline; stages link to each other | passed | `tests/build.test.mjs` |
 | Desktop app stage 2 (Linux, xvfb): opens the configurator, changes settings, saves through the native `save-json` handler, file content checked | passed | CI `ND_RITUAL_SMOKE` (run locally 14 Dec 2026 too) |
 
@@ -31,6 +31,25 @@ Nothing is marked passed without having been run.
 | 5-second file refused with "file too short" | passed |
 | Network switched off → reload → app starts → load and analyse a track | passed |
 | Phone layout (390×844): no sideways scrolling, all controls reachable | passed |
+
+## USB Configurator 1.2.2, browser (headless Chrome, 16 Dec 2026, 38 checks)
+| Check | Status |
+|---|---|
+| Download is named exactly `playback.json`: plain download, Chrome/Edge save picker, phone share sheet, phone without share | passed |
+| Downloaded file is valid JSON with autoplay, shuffle, playmode, volume in that order; defaults match TE's example | passed |
+| loop, oneshot, normal: preview and downloaded file both hold the chosen value | passed |
+| Toggles, playmode cards and volume box update the preview and "what your drive will do" immediately | passed |
+| Behaviour sentences for each playmode; shuffle mentions both the A side and the B side; autoplay off says how to start playback | passed |
+| Invalid volume: marked not valid, download refused | passed |
+| copy json: clipboard text equals the preview, message names `playback.json` | passed |
+| Opening existing files: valid `playback.json`; another name (loaded, with a note about the name); broken JSON refused without breaking the page; bad values and unknown keys listed; download afterwards still `playback.json` | passed |
+| `playback.json` label and "playback instructions, not audio files" note above the preview; no file-name box | passed |
+| Two-stages section, eight install steps, "Why wasn't my USB playing correctly?", disclaimer, community attribution in about | passed |
+| Network off after loading: stage 2 and stage 1 both open | passed |
+| Stage 1 unchanged: opens and analyses a 128 bpm test track | passed |
+| Phone (iPhone 13 size): no sideways scrolling | passed |
+| No console errors | passed |
+| `playback.json` read by a real K.O.-AMP 35 | **not tested** (no hardware) |
 
 ## USB Configurator, browser (headless Chrome, 14 Dec 2026, 39 checks)
 | Check | Status |
@@ -73,7 +92,8 @@ universal app.
 
 ## Not tested
 - Playback of saved files on a real K.O.-AMP 35 with the K.O.-PEDAL looper (no hardware in the test setup).
-- The USB Configurator's settings file on a real K.O.-AMP 35 (matches TE's published guide; no hardware to confirm).
+- The USB Configurator's `playback.json` on a real K.O.-AMP 35 (settings match TE's published guide; the name is community-confirmed; no hardware to confirm).
+- Whether each side of the drive (A and B) needs its own `playback.json` (not documented).
 - Cross-machine project transfer: not applicable; the only thing this tool writes is the WAV itself, which is the
   same bytes on every platform (the same code writes it everywhere).
 - iOS Safari and Firefox by hand.

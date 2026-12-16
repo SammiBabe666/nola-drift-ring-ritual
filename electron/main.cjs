@@ -66,13 +66,15 @@ async function smoke() {
     if (bytes.readUInt32LE(24) !== 48000) throw new Error('saved file is not 48 kHz');
     step(`saved ${bytes.length} bytes to ${output}`);
     // stage 2: open the usb configurator, check its live file, save it through the real handler
-    const jsonOut = output.replace(/\.wav$/i, '') + '-usb.json';
+    const jsonOut = path.join(path.dirname(output), 'playback.json');
     await win.loadURL('app://ringritual/usb/index.html');
     await until("document.readyState === 'complete' && !!window.ndUsbConfig");
     await js("document.querySelector('#shuffle').click(); document.querySelector('[data-mode=normal]').click(); true");
-    dialog.showSaveDialog = async () => ({ canceled: false, filePath: jsonOut });
+    let offered = '';
+    dialog.showSaveDialog = async (_w, o) => { offered = path.basename(String(o && o.defaultPath)); return { canceled: false, filePath: jsonOut }; };
     await js("document.querySelector('#save-btn').click(); true");
     await until("/saved /.test(document.querySelector('#message').textContent)");
+    if (offered !== 'playback.json') throw new Error(`usb settings file was offered as ${offered}, not playback.json`);
     const saved = JSON.parse(await fs.readFile(jsonOut, 'utf8'));
     const want = { autoplay: true, shuffle: true, playmode: 'normal', volume: 90 };
     if (JSON.stringify(saved) !== JSON.stringify(want)) throw new Error(`usb settings file was ${JSON.stringify(saved)}`);

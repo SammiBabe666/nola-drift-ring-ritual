@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  KEYS, DEFAULTS, PLAYMODES, validate, parseVolumeInput, toJson, summarize, parseImported, checkFileName, isDefault,
+  KEYS, DEFAULTS, PLAYMODES, FILE_NAME, validate, parseVolumeInput, toJson, describe, summarize, parseImported, isExpectedFileName, isDefault,
+  PLAYMODE_TEXT,
 } from '../src/core/usbconfig.js';
 
 // The example printed in Teenage Engineering's K.O.-AMP 35 guide, section 15.2 "json file".
@@ -62,14 +63,33 @@ test('volume box: reports bad input instead of rounding or clamping it', () => {
   assert.match(parseVolumeInput('4.5').error, /whole number/);
 });
 
-test('summary is built from the choices, not fixed text', () => {
-  assert.equal(summarize(DEFAULTS),
-    'Your USB drive will start playing by itself as soon as it is plugged in, shuffle will be off, volume will be set to 90, and each track will repeat until playback is changed. These settings apply to every track on the drive.');
+test('every playmode writes its own exact value', () => {
+  for (const m of PLAYMODES) assert.match(toJson({ ...DEFAULTS, playmode: m }), new RegExp(`"playmode": "${m}"`));
+  assert.equal(JSON.parse(toJson({ ...DEFAULTS, playmode: 'oneshot' })).playmode, 'oneshot');
+  assert.equal(JSON.parse(toJson({ ...DEFAULTS, playmode: 'normal' })).playmode, 'normal');
+});
+
+test('behaviour preview is built from the choices, not fixed text', () => {
+  assert.deepEqual(describe(DEFAULTS), [
+    'Your current track will repeat until you manually change tracks.',
+    'Playback starts by itself as soon as you plug the drive into the amp.',
+    'Shuffle is off: tracks play in their normal order.',
+    'Volume is 90 out of 100, compared with the amp’s other inputs.',
+    'These four settings are shared by every track on the drive.',
+  ]);
+  assert.equal(describe({ ...DEFAULTS, playmode: 'oneshot' })[0], 'Your current track will play once and then stop.');
+  assert.equal(describe({ ...DEFAULTS, playmode: 'normal' })[0], 'Your current track will finish and the next track will start automatically.');
   const s = summarize({ autoplay: false, shuffle: true, playmode: 'normal', volume: 40 });
-  assert.match(s, /press the mode button/); assert.match(s, /shuffle will be on/); assert.match(s, /set to 40/); assert.match(s, /next track will start/);
-  assert.match(summarize({ ...DEFAULTS, playmode: 'oneshot' }), /play once and then playback will stop/);
-  assert.match(summarize({ ...DEFAULTS, volume: 300 }), /fix the setting/);
-  for (const m of PLAYMODES) assert.match(summarize({ ...DEFAULTS, playmode: m }), /every track on the drive/);
+  assert.match(s, /press the amp’s mode button once to start playback/);
+  assert.match(s, /randomized across both the A side and the B side/);
+  assert.match(s, /Volume is 40/);
+  assert.match(summarize({ ...DEFAULTS, volume: 300 }), /Fix the setting/);
+  for (const m of PLAYMODES) {
+    assert.equal(describe({ ...DEFAULTS, playmode: m })[0], PLAYMODE_TEXT[m]);
+    assert.match(summarize({ ...DEFAULTS, playmode: m }), /shared by every track on the drive/);
+  }
+  // loop must never be described as playing the whole collection
+  assert.doesNotMatch(PLAYMODE_TEXT.loop, /\b(all|every|whole|collection)\b/i);
 });
 
 test('importing an existing file: valid values kept, problems listed, extras dropped out loud', () => {
@@ -91,8 +111,10 @@ test('importing an existing file: valid values kept, problems listed, extras dro
   assert.ok(parseImported('null').error);
 });
 
-test('file name check', () => {
-  assert.deepEqual(checkFileName(' settings.json '), { name: 'settings.json' });
-  assert.deepEqual(checkFileName('Config.JSON'), { name: 'Config.JSON' });
-  for (const s of ['', 'settings.txt', 'a/b.json', 'c:\\x.json', 'bad?.json', 'x'.repeat(205) + '.json']) assert.ok(checkFileName(s).error, s);
+test('the settings file is always named playback.json', () => {
+  assert.equal(FILE_NAME, 'playback.json');
+  assert.ok(!/\.json\.json$/i.test(FILE_NAME));
+  for (const n of ['playback.json', 'Playback.JSON']) assert.ok(isExpectedFileName(n), n);
+  for (const n of ['playback.json.json', 'playback (1).json', 'playback.json.txt', 'usb-playback-settings.json', 'settings.json', '', null])
+    assert.equal(isExpectedFileName(n), false, String(n));
 });
