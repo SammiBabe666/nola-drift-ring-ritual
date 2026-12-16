@@ -109,6 +109,11 @@ Teenage Engineering's guide says the drive has an A side and a B side (flip the 
 not document folder names or a directory layout, so the configurator doesn't invent any and doesn't build a ZIP of a
 ready-made drive.
 
+### Still getting an old file name?
+The page saves itself in your browser so it works offline. If you used it before, an older saved copy can open first.
+When a newer version is ready, a **new version · reload** button appears next to the offline light: tap it. Closing
+every Ring Ritual tab and opening the page again also works. The footer shows the version you're on.
+
 ## 8. Why wasn't my USB playing correctly?
 The right file name is one important requirement, but not the only one. Common mistakes:
 - **The wrong JSON file name.** It needs to be exactly `playback.json`. Watch for `playback (1).json`, or a hidden

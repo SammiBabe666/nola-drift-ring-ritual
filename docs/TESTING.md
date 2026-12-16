@@ -49,6 +49,7 @@ Nothing is marked passed without having been run.
 | Stage 1 unchanged: opens and analyses a 128 bpm test track | passed |
 | Phone (iPhone 13 size): no sideways scrolling | passed |
 | No console errors | passed |
+| Updates (6 checks): returning visitor sees "new version · reload" on both stages; one tap switches stage 2 to the new version; after all tabs close the next visit runs the new version | passed |
 | `playback.json` read by a real K.O.-AMP 35 | **not tested** (no hardware) |
 
 ## USB Configurator, browser (headless Chrome, 14 Dec 2026, 39 checks)
